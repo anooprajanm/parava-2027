@@ -62,9 +62,9 @@ function doGet(e) {
   if (action !== 'teams') return json({ ok: false, error: 'Unknown action.' });
   const cache = CacheService.getScriptCache();
   const hit = cache.get('teams');
-  if (hit) return json(JSON.parse(hit));
-  const out = publicTeams();
-  cache.put('teams', JSON.stringify(out), 30);
+  const out = hit ? JSON.parse(hit) : publicTeams();
+  if (!hit) cache.put('teams', JSON.stringify(out), 30);
+  out.now = Date.now();   // server clock: the site unlocks the form on this, not on the visitor's device clock
   return json(out);
 }
 
@@ -90,6 +90,12 @@ function doPost(e) {
   let d;
   try { d = JSON.parse(e.postData.contents); } catch (err) { return json({ ok: false, error: 'Something went wrong reading the form. Please try again.' }); }
   if (d.website) return json({ ok: true, id: 'P27-000', position: 0 });   // honeypot field: bots fill it, people never see it
+  // The site retries when it gets no answer. Each submission carries one ID, and its result is kept for 6 hours,
+  // so a retry of a submission that already went through gets the same answer instead of a second registration.
+  const sid = typeof d.sid === 'string' && /^[\w-]{8,64}$/.test(d.sid) ? 'sid:' + d.sid : '';
+  const cache = CacheService.getScriptCache();
+  const done = sid && cache.get(sid);
+  if (done) return json(JSON.parse(done));
   if (!isOpen()) return json({ ok: false, error: 'Registration opens on ' + fmt(openAt(), "d MMMM yyyy 'at' h:mm a") + ' IST.' });
   const problem = validate(d);
   if (problem) return json({ ok: false, error: problem });
@@ -102,9 +108,11 @@ function doPost(e) {
   const proof = saveFile(folder, d.proof, 'new payment proof - ' + d.team, false);
   const logo = d.logo ? saveFile(folder, d.logo, 'new logo - ' + d.team, true) : null;
   const lock = LockService.getScriptLock();
-  if (!lock.tryLock(60000)) return json({ ok: false, error: 'Lots of teams are registering right now. Please press Register again in a minute.' });
+  if (!lock.tryLock(60000)) return json({ ok: false, retry: true, error: 'Lots of teams are registering right now. Please press Register again in a minute.' });
   let id, position;
   try {
+    const again = sid && cache.get(sid);   // an earlier attempt of this same submission finished while this one waited
+    if (again) return json(JSON.parse(again));
     if (findActive(d.team)) return json({ ok: false, error: 'A team called "' + d.team.trim() + '" has already registered.' });
     const p = props();
     const n = Number(p.getProperty('NEXT_ID') || '1');
@@ -114,10 +122,11 @@ function doPost(e) {
       safe(d.name), safe(d.email), safe(d.whatsapp), amount, safe(d.reference), proof.getUrl(), logo ? logo.getUrl() : '', '', '', '']);
     SpreadsheetApp.flush();
     position = rows().filter(r => PUBLIC.indexOf(r[C.Status - 1]) > -1 && new Date(r[C['Submitted (IST)'] - 1]) <= arrived).length;
+    if (sid) cache.put(sid, JSON.stringify({ ok: true, id: id, position: position }), 21600);
   } finally {
     lock.releaseLock();
   }
-  CacheService.getScriptCache().remove('teams');
+  cache.remove('teams');
   proof.setName(proof.getName().replace(/^new /, id + ' '));
   if (logo) logo.setName(logo.getName().replace(/^new /, id + ' '));
 
