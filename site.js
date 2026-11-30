@@ -108,6 +108,28 @@ document.querySelectorAll("video.loop").forEach(v=>{
   if(!("IntersectionObserver" in window)){if(!held)play();return;}
   new IntersectionObserver(es=>es.forEach(e=>{seen=e.isIntersecting;if(seen&&!held)play();else if(!seen&&!v.paused)v.pause();}),{threshold:.15}).observe(v);
 });
+// ---------- Visitor analytics: Umami Cloud ----------
+// Cookieless. Counts page visits (with country and city from the connection) and the registration funnel.
+// Only page, button and form-section names and outcomes are sent, never anything a visitor types.
+// UMAMI.id comes from the Umami dashboard; while it is empty nothing loads and nothing is sent.
+// UMAMI.domains limits counting to the live site, so local and preview testing stays out of the numbers.
+const UMAMI = { src: "https://cloud.umami.is/script.js", id: "", domains: "paravaultimate.com" };
+const track=(()=>{
+  const q=[];
+  const flush=()=>{if(!(window.umami&&typeof window.umami.track==="function"))return;
+    while(q.length){const [n,d]=q.shift();try{window.umami.track(n,d)}catch(e){}}};
+  if(UMAMI.id){const s=document.createElement("script");s.defer=true;s.src=UMAMI.src;s.dataset.websiteId=UMAMI.id;
+    if(UMAMI.domains)s.dataset.domains=UMAMI.domains;s.onload=flush;document.head.append(s);}
+  return (name,data)=>{if(!UMAMI.id)return;q.push([name,data||{}]);if(q.length>40)q.shift();flush();};
+})();
+// Register buttons anywhere on the site: which page, and where on it
+document.addEventListener("click",e=>{
+  const a=e.target.closest&&e.target.closest('a[href$="register.html"],a[data-reg],a[data-reg-label]');if(!a)return;
+  const page=(location.pathname.split("/").pop()||"index.html").replace(".html","")||"index";
+  const place=a.closest("nav")?"menu":a.closest(".home-hero")?"home hero":a.closest("footer")?"footer":"page";
+  track("register-click",{page,place});
+});
+
 // ---------- Team registration ----------
 // REG.api is the Apps Script web app URL (apps-script/SETUP.md): the test deployment on the preview site,
 // the live deployment on paravaultimate.com. The server's OPEN_AT decides when registration opens;
@@ -231,15 +253,27 @@ const REG = { api: "", openAt: new Date("2026-12-01T14:00:00+05:30"), cap: 24 };
       try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),100000);
         const res=await fetch(api,{method:"POST",body,signal:ctl.signal});   // text/plain body: no CORS preflight for Apps Script
         clearTimeout(tm);const j=await res.json();
-        if(j&&j.ok===false&&j.retry){last=j;continue;}
-        return j;}catch(x){last=x;}
+        if(j&&j.ok===false&&j.retry){last=j;track("reg-retry",{attempt:i+1,why:"server busy"});continue;}
+        return j;}catch(x){last=x;track("reg-retry",{attempt:i+1,why:"no answer"});}
     }
     if(last&&last.ok===false)return last;
     throw last||new Error("unreachable");};
 
+  // funnel: started the form, which sections were reached, and whether the visitor left before finishing
+  const SECTION={based:"team",country:"team",team:"team",city:"team",logo:"team",name:"contact",email:"contact",whatsapp:"contact",
+    reference:"payment",proof:"payment",ratio:"confirm",consent:"confirm"};
+  let started=false,finished=false,lastSection="";const reached=new Set();
+  form.addEventListener("focusin",e=>{const w=e.target.closest&&e.target.closest("[data-f]");const sec=w&&SECTION[w.dataset.f];if(!sec)return;
+    if(!started){started=true;track("reg-form-start");}
+    lastSection=sec;if(!reached.has(sec)){reached.add(sec);track("reg-section",{section:sec});}});
+  addEventListener("pagehide",()=>{if(started&&!finished){finished=true;track("reg-left-midway",{last_section:lastSection});}});
+  const why=t=>/already registered/i.test(t)?"duplicate team":/opens on/i.test(t)?"not open yet":/registering right now/i.test(t)?"server busy":"form problem";
+
   form.addEventListener("submit",async e=>{
     e.preventDefault();toast.classList.remove("show");
     const bad=Object.keys(rules).filter(n=>!check(n));
+    track("reg-submit",{result:bad.length?"missing or wrong fields":"sent"});
+    if(bad.length)track("reg-invalid",{fields:bad.join(", ")});
     if(bad.length){(wrapOf(bad[0]).querySelector("input")||wrapOf(bad[0])).focus();return;}
     form.dataset.sending="1";btn.disabled=true;btn.textContent="Sending…";
     const fail=msg=>{delete form.dataset.sending;btn.disabled=false;btn.textContent="Register our team";toast.classList.remove("wait");toast.textContent=msg;toast.classList.add("show","bad");};
@@ -251,10 +285,11 @@ const REG = { api: "", openAt: new Date("2026-12-01T14:00:00+05:30"), cap: 24 };
       payload.sid=sid;
       const j=await send(JSON.stringify(payload));
       toast.classList.remove("show","wait");
-      if(!j.ok)return fail(j.error||"Something went wrong. Please try again.");
+      if(!j.ok){track("reg-error",{reason:why(j.error||"")});return fail(j.error||"Something went wrong. Please try again.");}
+      finished=true;track("reg-success",{based:payload.based});
       form.hidden=true;done.hidden=false;
       done.querySelector("[data-done-text]").textContent=`${payload.team} is number ${j.position} in the verification queue. Your registration ID is ${j.id}. We’ve emailed the details to ${payload.email}, and we’ll email again once your payment is verified.`;
       done.focus();load();
-    }catch(x){fail(x&&x.message&&/too large/.test(x.message)?x.message:"We couldn’t reach the registration server. Check your connection and try again. If it keeps failing, message Anand or Manu on WhatsApp.");}
+    }catch(x){track("reg-error",{reason:x&&x.message&&/too large/.test(x.message)?"file too large":"server unreachable"});fail(x&&x.message&&/too large/.test(x.message)?x.message:"We couldn’t reach the registration server. Check your connection and try again. If it keeps failing, message Anand or Manu on WhatsApp.");}
   });
 })();
