@@ -8,6 +8,7 @@
  *  onStatusEdit         Anand or Manu change Status -> the contact person is emailed
  *
  * Queue order is the server time a submission arrived ("Submitted" column), not the row order.
+ * Slots: 24 = 2 host teams (HOSTS) + slots held for teams based outside India (HELD_SLOTS) + open slots.
  * Never delete rows: set Status to Withdrawn or Rejected instead, so IDs and the queue stay intact.
  */
 
@@ -21,6 +22,12 @@ const CFG = {
   maxProofMB: 5,
   maxLogoMB: 2,
 };
+
+// The host club's teams hold 2 of the 24 slots. setup() adds them as Confirmed rows (no emails are sent for them).
+const HOSTS = [{ team: 'KoCatchis', city: 'Kochi' }, { team: 'Kiducatchis', city: 'Kochi' }];
+const HOST_MARK = 'Host team';   // written in "Amount due" and "Notes" on host rows
+// Slots held for teams based outside India: script property HELD_SLOTS (default 4).
+// Set it to 0 on the day the held slots are released to the waitlist; the site updates within a minute.
 
 const COLS = ['ID', 'Submitted (IST)', 'Status', 'Team', 'City', 'Based in', 'Country',
   'Contact name', 'Email', 'WhatsApp', 'Amount due', 'Payment reference', 'Payment proof', 'Logo',
@@ -46,15 +53,32 @@ function setup() {
     SITE_URL: 'https://paravaultimate.com',
     CONTACTS: 'Anand (WhatsApp +91 XXXXX XXXXX) or Manu (WhatsApp +91 XXXXX XXXXX)',
     NEXT_ID: '1',
+    HELD_SLOTS: '4',
   };
   Object.keys(defaults).forEach(k => { if (!p.getProperty(k)) p.setProperty(k, defaults[k]); });
   if (!p.getProperty('FOLDER_ID')) {
     p.setProperty('FOLDER_ID', DriveApp.createFolder('Parava 2027 registration files - ' + ss.getName()).getId());
   }
+  addHosts();
   ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'onStatusEdit').forEach(t => ScriptApp.deleteTrigger(t));
   ScriptApp.newTrigger('onStatusEdit').forSpreadsheet(ss).onEdit().create();
   Logger.log('Setup done. Script properties: ' + JSON.stringify(p.getProperties(), null, 1));
 }
+
+// Adds the host teams as Confirmed rows if they are not in the sheet yet. Safe to run again.
+function addHosts() {
+  const p = props();
+  HOSTS.forEach(h => {
+    if (findActive(h.team)) return;
+    const n = Number(p.getProperty('NEXT_ID') || '1');
+    p.setProperty('NEXT_ID', String(n + 1));
+    sheet().appendRow(['P27-' + String(n).padStart(3, '0'), new Date(), 'Confirmed', h.team, h.city, 'India', '',
+      '', '', '', HOST_MARK, '', '', '', '', HOST_MARK, 'Confirmed (host team, no email)']);
+  });
+  CacheService.getScriptCache().remove('teams');
+}
+function isHost(r) { return r[C['Amount due'] - 1] === HOST_MARK; }
+function heldSlots() { const v = props().getProperty('HELD_SLOTS'); const n = Number(v); return v !== null && v !== '' && isFinite(n) && n >= 0 ? n : 4; }
 
 /* ---------- public list for the site ---------- */
 function doGet(e) {
@@ -77,11 +101,12 @@ function publicTeams() {
       city: String(r[C.City - 1]),
       country: r[C['Based in'] - 1] === 'Outside India' ? String(r[C.Country - 1]) : '',
       logo: logoUrl(r[C.Logo - 1]),
+      host: isHost(r),
       t: new Date(r[C['Submitted (IST)'] - 1]).getTime(),
     }))
     .sort((a, b) => a.t - b.t)
     .map(x => { delete x.t; return x; });
-  return { ok: true, cap: CFG.cap, open: isOpen(), openAt: openAt().toISOString(), teams: list };
+  return { ok: true, cap: CFG.cap, held: heldSlots(), open: isOpen(), openAt: openAt().toISOString(), teams: list };
 }
 
 /* ---------- a team submits the form ---------- */
@@ -121,7 +146,7 @@ function doPost(e) {
     sheet().appendRow([id, arrived, 'Pending', safe(d.team), safe(d.city), d.based, safe(india ? '' : d.country),
       safe(d.name), safe(d.email), safe(d.whatsapp), amount, safe(d.reference), proof.getUrl(), logo ? logo.getUrl() : '', '', '', '']);
     SpreadsheetApp.flush();
-    position = rows().filter(r => PUBLIC.indexOf(r[C.Status - 1]) > -1 && new Date(r[C['Submitted (IST)'] - 1]) <= arrived).length;
+    position = rows().filter(r => !isHost(r) && PUBLIC.indexOf(r[C.Status - 1]) > -1 && new Date(r[C['Submitted (IST)'] - 1]) <= arrived).length;
     if (sid) cache.put(sid, JSON.stringify({ ok: true, id: id, position: position }), 21600);
   } finally {
     lock.releaseLock();
@@ -210,8 +235,8 @@ function statusMail(v, status) {
       'Your team now shows under "Confirmed" at ' + site + '/tournament.html#teams.';
   } else if (status === 'Waitlist') {
     subject = 'Parava 2027: ' + team + ' is on the waitlist (' + id + ')';
-    body = 'Hi ' + name + ',\n\nAll ' + CFG.cap + ' team slots are taken, so ' + team + ' is on the waitlist. We have verified your payment of ' + v[C['Amount due'] - 1] + '. ' +
-      'If a slot opens, teams move up in the order they registered and we will email you. If no slot opens, your payment is refunded in full.\n\n' +
+    body = 'Hi ' + name + ',\n\nAll the open team slots are taken, so ' + team + ' is on the waitlist. We have verified your payment of ' + v[C['Amount due'] - 1] + '. ' +
+      'If a slot opens, or the slots held for teams from outside India are released, teams move up in the order they registered and we will email you. If no slot opens, your payment is refunded in full.\n\n' +
       'See the waitlist at ' + site + '/tournament.html#teams.';
   } else {
     const reason = v[C['Notes (reason if rejected)'] - 1];

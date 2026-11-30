@@ -134,7 +134,7 @@ document.addEventListener("click",e=>{
 // REG.api is the Apps Script web app URL (apps-script/SETUP.md): the test deployment on the preview site,
 // the live deployment on paravaultimate.com. The server's OPEN_AT decides when registration opens;
 // REG.openAt is only the fallback when the server can't be reached.
-const REG = { api: "", openAt: new Date("2026-12-01T14:00:00+05:30"), cap: 24 };
+const REG = { api: "", openAt: new Date("2026-12-01T14:00:00+05:30"), cap: 24, held: 4 };
 (function(){
   const lists=document.getElementById("team-lists"),form=document.querySelector(".reg-form"),labels=document.querySelectorAll("[data-reg-label]");
   if(!lists&&!form&&!labels.length)return;
@@ -155,7 +155,7 @@ const REG = { api: "", openAt: new Date("2026-12-01T14:00:00+05:30"), cap: 24 };
     const none=()=>{logo.innerHTML=disc;logo.classList.add("none");};
     if(t.logo){const img=new Image();img.alt="";img.loading="lazy";img.decoding="async";img.referrerPolicy="no-referrer";img.onerror=none;img.src=t.logo;logo.append(img);}else none();
     const txt=document.createElement("div"),n=document.createElement("b");n.textContent=t.team;txt.append(n);
-    const where=[t.city,t.country].filter(Boolean).join(", ");if(where){const s=document.createElement("span");s.textContent=where;txt.append(s);}
+    const where=[t.city,t.country,t.host?"host team":""].filter(Boolean).join(", ");if(where){const s=document.createElement("span");s.textContent=where;txt.append(s);}
     li.append(logo,txt);return li;};
   const render=()=>{
     if(!lists||!state||!Array.isArray(state.teams))return;
@@ -165,7 +165,12 @@ const REG = { api: "", openAt: new Date("2026-12-01T14:00:00+05:30"), cap: 24 };
       const wrap=lists.querySelector(`[data-tl-wrap="${s}"]`);if(wrap)wrap.hidden=!items.length;
       const empty=lists.querySelector(`[data-tl-empty="${s}"]`);if(empty)empty.hidden=!!items.length;
     });
-    lists.querySelector("[data-tl-count]").textContent=state.teams.filter(t=>t.status==="Confirmed").length+" of "+(state.cap||REG.cap)+" slots confirmed";
+    const conf=state.teams.filter(t=>t.status==="Confirmed");
+    lists.querySelector("[data-tl-count]").textContent=conf.length+" of "+(state.cap||REG.cap)+" slots confirmed";
+    // slots held for teams based outside India: how many are still free (0 once released)
+    const heldEl=lists.querySelector("[data-tl-held]");
+    if(heldEl){const held=typeof state.held==="number"?state.held:REG.held,free=Math.max(0,held-conf.filter(t=>t.country).length);
+      heldEl.hidden=!held;heldEl.textContent=`${held} ${held===1?"slot is":"slots are"} held for teams based outside India, ${free} still open. Any not taken by a date to be announced go to the waitlist.`;}
   };
   const status=form&&document.querySelector("[data-reg-status]"),fields=form&&form.querySelector("[data-reg-fields]");
   const applyOpen=()=>{
