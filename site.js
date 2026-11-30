@@ -135,6 +135,18 @@ document.addEventListener("click",e=>{
 // the live deployment on paravaultimate.com. The server's OPEN_AT decides when registration opens;
 // REG.openAt is only the fallback when the server can't be reached.
 const REG = { api: "https://script.google.com/macros/s/AKfycbzkF7lzC7tdQC1whUB23ey50fKUNwJ-6pIBR7_rmicMuxMKJRL7fX-pHzmdSaqNtmY/exec", openAt: new Date("2026-12-01T19:00:00+05:30"), cap: 24, held: 4 };
+// Home hero: countdown to registration opening (visitor's clock; the form itself unlocks on the server's clock)
+(function(){
+  const box=document.querySelector("[data-regcount]");if(!box)return;
+  const parts={d:box.querySelector('[data-rc="d"]'),h:box.querySelector('[data-rc="h"]'),m:box.querySelector('[data-rc="m"]'),s:box.querySelector('[data-rc="s"]')};
+  let timer=0;
+  const step=()=>{let ms=REG.openAt-Date.now();
+    if(ms<=0){box.classList.add("is-open");box.querySelector(".rc-label").textContent="Registration is open";clearInterval(timer);return;}
+    const d=Math.floor(ms/864e5);ms-=d*864e5;const h=Math.floor(ms/36e5);ms-=h*36e5;const m=Math.floor(ms/6e4);ms-=m*6e4;const sec=Math.floor(ms/1e3);
+    parts.d.textContent=d;parts.h.textContent=String(h).padStart(2,"0");parts.m.textContent=String(m).padStart(2,"0");parts.s.textContent=String(sec).padStart(2,"0");
+    box.hidden=false;};
+  step();timer=setInterval(step,1000);
+})();
 (function(){
   const lists=document.getElementById("team-lists"),form=document.querySelector(".reg-form"),labels=document.querySelectorAll("[data-reg-label]");
   if(!lists&&!form&&!labels.length)return;
@@ -158,7 +170,7 @@ const REG = { api: "https://script.google.com/macros/s/AKfycbzkF7lzC7tdQC1whUB23
     const none=()=>{logo.innerHTML=disc;logo.classList.add("none");};
     if(t.logo){const img=new Image();img.alt="";img.loading="lazy";img.decoding="async";img.referrerPolicy="no-referrer";img.onerror=none;img.src=t.logo;logo.append(img);}else none();
     const txt=document.createElement("div"),n=document.createElement("b");n.textContent=t.team;txt.append(n);
-    const where=[t.city,t.country,t.host?"host team":""].filter(Boolean).join(", ");if(where){const s=document.createElement("span");s.textContent=where;txt.append(s);}
+    const where=[t.city,t.country,t.host&&String(t.team).toLowerCase()==="kocatchis"?"host team":""].filter(Boolean).join(", ");if(where){const s=document.createElement("span");s.textContent=where;txt.append(s);}
     li.append(logo,txt);return li;};
   const render=()=>{
     if(!lists||!state||!Array.isArray(state.teams))return;

@@ -214,3 +214,12 @@ main.home{position:relative}
 .hero-in .home-hero .hero-art{transition-delay:.3s}
 .hero-in .home-hero .hero-copy > :nth-child(3){transition-delay:.5s}
 .hero-in .home-hero .hero-copy > :nth-child(n+4){transition-delay:.7s}
+
+/* Home hero: countdown to registration opening */
+.home-hero .reg-count{margin-top:clamp(1rem,2.4vh,1.4rem);display:flex;flex-direction:column;gap:.45rem;align-items:flex-start}
+.home-hero .rc-label{margin:0;text-wrap:balance;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.home-hero .rc-clock{display:flex;gap:.45rem}
+.home-hero .rc-clock span{display:flex;flex-direction:column;align-items:center;min-width:3.7rem;padding:.5rem .55rem .4rem;border-radius:14px;background:var(--cream);color:var(--ink)}
+.home-hero .rc-clock b{font-family:var(--font-h);font-weight:800;font-size:clamp(1.5rem,2.6vw,2rem);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.home-hero .rc-clock small{margin-top:.2rem;font-size:.72rem;font-weight:700;letter-spacing:.02em}
+.home-hero .reg-count.is-open .rc-clock{display:none}
