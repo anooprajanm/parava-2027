@@ -113,7 +113,7 @@ document.querySelectorAll("video.loop").forEach(v=>{
 // Only page, button and form-section names and outcomes are sent, never anything a visitor types.
 // UMAMI.id comes from the Umami dashboard; while it is empty nothing loads and nothing is sent.
 // UMAMI.domains limits counting to the live site, so local and preview testing stays out of the numbers.
-const UMAMI = { src: "https://cloud.umami.is/script.js", id: "", domains: "paravaultimate.com" };
+const UMAMI = { src: "https://cloud.umami.is/script.js", id: "8aaafccb-b83b-4d27-9ff5-d74f8e0e3250", domains: "paravaultimate.com" };
 const track=(()=>{
   const q=[];
   const flush=()=>{if(!(window.umami&&typeof window.umami.track==="function"))return;
