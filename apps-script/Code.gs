@@ -51,7 +51,7 @@ function setup() {
     OPEN_AT: '2026-12-01T19:00:00+05:30',
     CLUB_EMAIL: Session.getEffectiveUser().getEmail(),
     SITE_URL: 'https://paravaultimate.com',
-    CONTACTS: 'Anand (WhatsApp +91 XXXXX XXXXX) or Manu (WhatsApp +91 XXXXX XXXXX)',
+    CONTACTS: 'Anand (WhatsApp +91 88264 20897) or Manu (WhatsApp +91 94008 97108)',
     NEXT_ID: '1',
     HELD_SLOTS: '4',
   };
