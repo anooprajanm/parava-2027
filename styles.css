@@ -716,3 +716,46 @@ h1,h2{line-height:1}
 .reg-done p{margin:.75rem 0 0}
 .reg-form[hidden],.reg-form [hidden],.reg-done[hidden],.team-lists [hidden]{display:none!important}
 .reg-form label,.reg-form .row2 > *{min-width:0}.reg-form input:not([type="radio"]):not([type="checkbox"]){width:100%;min-width:0}.reg-form .row2{grid-template-columns:repeat(2,minmax(0,1fr))}@media (max-width:560px){.reg-form .row2{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- partners: tiers that show what each partner gets ---------- */
+.tiers2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:repeat(3,auto);gap:.9rem;margin-top:2.5rem}
+.tiers2 h3{margin:0;color:var(--ink);font-family:var(--font-h);letter-spacing:-.02em}
+.tiers2 p{margin:0}
+.t-head{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .7rem}
+.t-tag{background:var(--ink);color:var(--cream);border-radius:999px;padding:.22rem .7rem;font-size:.78rem;font-weight:700;white-space:nowrap}
+.t-chips{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;padding:0;margin:.65rem 0 0}
+.t-chips li{border:1.5px solid rgba(42,41,41,.28);border-radius:999px;padding:.2rem .7rem;font-size:.85rem;font-weight:600;color:var(--ink)}
+.t-title{grid-row:1 / span 3;background:var(--cream);color:var(--ink);border:2px solid var(--olive);border-radius:24px;padding:clamp(1.25rem,2.6vw,2rem);display:flex;flex-direction:column;gap:.55rem}
+.t-title h3{font-size:clamp(1.8rem,3.2vw,2.6rem);font-weight:800}
+.t-title > p{font-size:1.05rem;color:rgba(42,41,41,.82)}
+.t-mock{display:flex;align-items:center;justify-content:space-between;gap:1rem;background:var(--band);border-radius:18px;padding:clamp(1rem,2.4vw,1.6rem);margin-bottom:auto}
+.t-lockup{display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;margin:0}
+.t-lockup span{font-family:var(--font-h);font-weight:800;font-size:clamp(1.6rem,3vw,2.4rem);line-height:.95;letter-spacing:-.04em;color:var(--cream)}
+.t-lockup small{font-weight:700;font-size:.85rem;color:var(--ink)}
+.t-lockup b{background:var(--yellow);color:var(--ink);border-radius:10px;padding:.2rem .6rem;font-family:var(--font-h);font-size:clamp(1.1rem,2vw,1.4rem);letter-spacing:-.02em}
+.t-jersey{flex:none;width:clamp(84px,11vw,120px);height:auto}
+.t-jersey path{fill:var(--cream);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.t-jersey rect{fill:var(--yellow);stroke:var(--ink);stroke-width:1.5}
+.t-jersey text{font:800 6.4px var(--font-h);fill:var(--ink);letter-spacing:.02em}
+.t-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1rem;align-items:start;background:var(--cream);border-radius:18px;padding:1.1rem 1.25rem;border-top:6px solid var(--olive)}
+.t-card h3{font-size:1.2rem;font-weight:800}
+.t-card .ic{width:30px;height:30px;stroke:var(--ink);margin-top:.15rem}
+.t-cat{border-top-color:var(--yellow)}
+.t-stall{border-top-color:var(--blush)}
+.t-cta{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1rem;margin-top:2.25rem}
+.t-date{margin:0;background:var(--cream);color:var(--ink);border-radius:999px;padding:.55rem 1rem;font-weight:600}
+.t-date b{font-weight:800}
+.t-contact{flex-basis:100%;margin:0;color:rgba(42,41,41,.82)}
+.t-contact a{color:var(--ink);font-weight:700}
+.p-wall{margin-top:3rem;padding-bottom:4.5rem}
+.p-wall h3{margin:0 0 1rem;color:var(--cream);font-family:var(--font-h);font-size:1.4rem;letter-spacing:-.02em}
+.p-slots{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.75rem}
+.p-slots li{display:flex;flex-direction:column;align-items:center;gap:.15rem;padding:1rem .75rem;border-radius:16px;background:rgba(255,249,199,.42);border:1.5px solid rgba(255,249,199,.85);color:var(--ink);text-align:center}
+.p-slots svg{width:40px;height:auto;fill:var(--cream);stroke:var(--ink);stroke-width:2;margin-bottom:.25rem}
+.p-slots b{font-size:.95rem}
+.p-slots small{font-size:.78rem;font-weight:700;color:rgba(42,41,41,.7)}
+.p-cats{margin-top:.75rem;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:.5rem}
+.p-cats li{padding:.7rem .5rem}
+.p-cats svg{width:30px}
+.p-cats b{font-size:.85rem}
+@media (max-width:860px){.tiers2{grid-template-columns:1fr}.t-title{grid-row:auto}}
