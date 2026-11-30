@@ -742,7 +742,7 @@ h1,h2{line-height:1}
 .t-card .ic{width:30px;height:30px;stroke:var(--ink);margin-top:.15rem}
 .t-cat{border-top-color:var(--yellow)}
 .t-stall{border-top-color:var(--blush)}
-.t-cta{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1rem;margin-top:2.25rem}
+.t-cta{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1rem;margin-top:2.25rem;padding-bottom:4.5rem}
 .t-date{margin:0;background:var(--cream);color:var(--ink);border-radius:999px;padding:.55rem 1rem;font-weight:600}
 .t-date b{font-weight:800}
 .t-contact{flex-basis:100%;margin:0;color:rgba(42,41,41,.82)}
