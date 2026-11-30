@@ -150,7 +150,10 @@ const REG = { api: "https://script.google.com/macros/s/AKfycbzkF7lzC7tdQC1whUB23
 
   // public lists: logo (or a disc), team name, city (and country for teams outside India)
   const disc='<svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="26" rx="18" ry="8"/><ellipse cx="24" cy="23" rx="18" ry="8"/></svg>';
+  // host teams' logos ship with the site (the sheet has no logo files for them)
+  const HOST_LOGOS={kocatchis:"assets/teams/kocatchis.png",kiducatchis:"assets/teams/kiducatchis.png"};
   const card=t=>{const li=document.createElement("li");li.className="team";
+    if(t.host&&!t.logo)t={...t,logo:HOST_LOGOS[String(t.team).toLowerCase()]||""};
     const logo=document.createElement("div");logo.className="team-logo";
     const none=()=>{logo.innerHTML=disc;logo.classList.add("none");};
     if(t.logo){const img=new Image();img.alt="";img.loading="lazy";img.decoding="async";img.referrerPolicy="no-referrer";img.onerror=none;img.src=t.logo;logo.append(img);}else none();
