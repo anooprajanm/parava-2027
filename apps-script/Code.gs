@@ -24,7 +24,7 @@ const CFG = {
 };
 
 // The host club's teams hold 2 of the 24 slots. setup() adds them as Confirmed rows (no emails are sent for them).
-const HOSTS = [{ team: 'KoCatchis', city: 'Kochi' }, { team: 'Kiducatchis', city: 'Kochi' }];
+const HOSTS = [{ team: 'KoCatchis', city: 'Kochi' }, { team: 'KiduCatchis', city: 'Kochi' }];
 const HOST_MARK = 'Host team';   // written in "Amount due" and "Notes" on host rows
 // Slots held for teams based outside India: script property HELD_SLOTS (default 4).
 // Set it to 0 on the day the held slots are released to the waitlist; the site updates within a minute.

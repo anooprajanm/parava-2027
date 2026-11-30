@@ -15,7 +15,7 @@ Do this once for a **test** sheet (used by the preview site) and once for the **
 2. Google asks for permission (Sheets, Drive, Gmail, triggers). Choose the club account,
    **Advanced > Go to project (unsafe)**, then **Allow**. "Unsafe" only means Google hasn't reviewed this private script.
 3. The sheet now has a `Registrations` tab, and Drive has a folder `Parava 2027 registration files - ...`.
-4. The two host teams are already in the sheet as **Confirmed**: KoCatchis (P27-001) and Kiducatchis (P27-002), both Kochi.
+4. The two host teams are already in the sheet as **Confirmed**: KoCatchis (P27-001) and KiduCatchis (P27-002), both Kochi.
    No emails go out for them. Their **Amount due** reads `Host team`; leave that as it is, it is how the script recognises them.
 
 ## 3. Fill in the script properties
@@ -61,7 +61,7 @@ payment proofs stay private; only logo files are set to "anyone with the link" b
 5. Add confirmed captains to the captains' WhatsApp group.
 
 ### How the 24 slots work
-- **2 host teams**: KoCatchis and Kiducatchis, already Confirmed.
+- **2 host teams**: KoCatchis and KiduCatchis, already Confirmed.
 - **4 held slots** for teams based outside India. Their first 4 confirmed teams take these.
 - **18 open slots** for everyone, in queue order. Teams from outside India beyond the first 4 compete for these like everyone else.
 - So: confirm an India-based team only while fewer than 18 teams are confirmed in the open slots; after that, Waitlist.
