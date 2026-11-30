@@ -108,3 +108,25 @@ document.querySelectorAll("video.loop").forEach(v=>{
   if(!("IntersectionObserver" in window)){if(!held)play();return;}
   new IntersectionObserver(es=>es.forEach(e=>{seen=e.isIntersecting;if(seen&&!held)play();else if(!seen&&!v.paused)v.pause();}),{threshold:.15}).observe(v);
 });
+// ---------- Visitor analytics: Umami Cloud ----------
+// Cookieless. Counts page visits (with country and city from the connection) and the registration funnel.
+// Only page, button and form-section names and outcomes are sent, never anything a visitor types.
+// UMAMI.id comes from the Umami dashboard; while it is empty nothing loads and nothing is sent.
+// UMAMI.domains limits counting to the live site, so local and preview testing stays out of the numbers.
+const UMAMI = { src: "https://cloud.umami.is/script.js", id: "8aaafccb-b83b-4d27-9ff5-d74f8e0e3250", domains: "paravaultimate.com" };
+const track=(()=>{
+  const q=[];
+  const flush=()=>{if(!(window.umami&&typeof window.umami.track==="function"))return;
+    while(q.length){const [n,d]=q.shift();try{window.umami.track(n,d)}catch(e){}}};
+  if(UMAMI.id){const s=document.createElement("script");s.defer=true;s.src=UMAMI.src;s.dataset.websiteId=UMAMI.id;
+    if(UMAMI.domains)s.dataset.domains=UMAMI.domains;s.onload=flush;document.head.append(s);}
+  return (name,data)=>{if(!UMAMI.id)return;q.push([name,data||{}]);if(q.length>40)q.shift();flush();};
+})();
+// Register buttons anywhere on the site: which page, and where on it
+document.addEventListener("click",e=>{
+  const a=e.target.closest&&e.target.closest('a[href$="register.html"],a[data-reg],a[data-reg-label]');if(!a)return;
+  const page=(location.pathname.split("/").pop()||"index.html").replace(".html","")||"index";
+  const place=a.closest("nav")?"menu":a.closest(".home-hero")?"home hero":a.closest("footer")?"footer":"page";
+  track("register-click",{page,place});
+});
+
