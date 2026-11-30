@@ -48,7 +48,7 @@ function setup() {
 
   const p = props();
   const defaults = {
-    OPEN_AT: '2026-12-01T14:00:00+05:30',
+    OPEN_AT: '2026-12-01T19:00:00+05:30',
     CLUB_EMAIL: Session.getEffectiveUser().getEmail(),
     SITE_URL: 'https://paravaultimate.com',
     CONTACTS: 'Anand (WhatsApp +91 XXXXX XXXXX) or Manu (WhatsApp +91 XXXXX XXXXX)',
@@ -251,7 +251,7 @@ function statusMail(v, status) {
 function props() { return PropertiesService.getScriptProperties(); }
 function sheet() { return SpreadsheetApp.getActive().getSheetByName(CFG.sheet); }
 function rows() { const sh = sheet(), n = sh.getLastRow() - 1; return n > 0 ? sh.getRange(2, 1, n, COLS.length).getValues() : []; }
-function openAt() { return new Date(props().getProperty('OPEN_AT') || '2026-12-01T14:00:00+05:30'); }
+function openAt() { return new Date(props().getProperty('OPEN_AT') || '2026-12-01T19:00:00+05:30'); }
 function isOpen() { return new Date() >= openAt(); }
 function fmt(d, pattern) { return Utilities.formatDate(d, CFG.tz, pattern); }
 function json(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }

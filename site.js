@@ -134,7 +134,7 @@ document.addEventListener("click",e=>{
 // REG.api is the Apps Script web app URL (apps-script/SETUP.md): the test deployment on the preview site,
 // the live deployment on paravaultimate.com. The server's OPEN_AT decides when registration opens;
 // REG.openAt is only the fallback when the server can't be reached.
-const REG = { api: "https://script.google.com/macros/s/AKfycbzkF7lzC7tdQC1whUB23ey50fKUNwJ-6pIBR7_rmicMuxMKJRL7fX-pHzmdSaqNtmY/exec", openAt: new Date("2026-12-01T14:00:00+05:30"), cap: 24, held: 4 };
+const REG = { api: "https://script.google.com/macros/s/AKfycbzkF7lzC7tdQC1whUB23ey50fKUNwJ-6pIBR7_rmicMuxMKJRL7fX-pHzmdSaqNtmY/exec", openAt: new Date("2026-12-01T19:00:00+05:30"), cap: 24, held: 4 };
 (function(){
   const lists=document.getElementById("team-lists"),form=document.querySelector(".reg-form"),labels=document.querySelectorAll("[data-reg-label]");
   if(!lists&&!form&&!labels.length)return;
@@ -233,7 +233,7 @@ const REG = { api: "https://script.google.com/macros/s/AKfycbzkF7lzC7tdQC1whUB23
   const check=n=>err(n,rules[n]());
   Object.keys(rules).forEach(n=>{const w=wrapOf(n);w.addEventListener(w.querySelector('input[type="file"],input[type="checkbox"]')?"change":"input",()=>{if(w.querySelector(".err"))check(n);});});
 
-  // images are scaled down in the browser before upload (quicker at 2 PM); PDFs, SVGs and HEIC go as they are
+  // images are scaled down in the browser before upload (quicker at 7 PM); PDFs, SVGs and HEIC go as they are
   const asData=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]);r.onerror=no;r.readAsDataURL(blob);});
   const shrink=async(f,max,type,q)=>{
     if(!/^image\/(png|jpeg|webp)$/.test(f.type)||!window.createImageBitmap)return f;
@@ -245,7 +245,7 @@ const REG = { api: "https://script.google.com/macros/s/AKfycbzkF7lzC7tdQC1whUB23
     if(b.size>limit*MB)throw new Error(`The ${label} is too large. Please use a file under ${limit} MB.`);
     return {name:f.name,type:b.type||f.type,data:await asData(b)};};
 
-  // At 2 PM the server may be busy. A failed or "busy" attempt is retried for about a minute before the visitor is told.
+  // At 7 PM the server may be busy. A failed or "busy" attempt is retried for about a minute before the visitor is told.
   // Every attempt carries the same submission ID, so the server registers the team once and replays its answer to a retry.
   const sid=(()=>{try{return crypto.randomUUID()}catch(e){return Date.now().toString(36)+Math.random().toString(36).slice(2,12)}})();
   const sleep=ms=>new Promise(r=>setTimeout(r,ms));

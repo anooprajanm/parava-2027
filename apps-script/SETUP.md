@@ -23,7 +23,7 @@ Do this once for a **test** sheet (used by the preview site) and once for the **
 
 | Property | Value |
 |---|---|
-| `OPEN_AT` | Live: `2026-12-01T14:00:00+05:30`. Test: any past time, e.g. `2026-11-01T00:00:00+05:30` |
+| `OPEN_AT` | Live: `2026-12-01T19:00:00+05:30`. Test: any past time, e.g. `2026-11-01T00:00:00+05:30` |
 | `CLUB_EMAIL` | Inbox that gets a new-registration alert (default: the club account) |
 | `SITE_URL` | Live: `https://paravaultimate.com`. Test: `https://anooprajanm.github.io/parava-preview` |
 | `CONTACTS` | e.g. `Anand (WhatsApp +91 98xxx xxxxx) or Manu (WhatsApp +91 98xxx xxxxx)` - used in emails |
@@ -72,9 +72,9 @@ payment proofs stay private; only logo files are set to "anyone with the link" b
 Rules: never delete rows or re-sort the sheet by hand; don't edit the ID or Submitted columns.
 When a confirmed team withdraws, set it to Withdrawn and move the first Waitlist team to Confirmed.
 
-## Before going live (by 1 December, 2 PM IST)
+## Before going live (by 1 December, 7 PM IST)
 - Code.gs changed on 30 November (host teams, held slots). On an existing sheet: paste the new `Code.gs`, Save,
   run `addHosts` once, add `HELD_SLOTS` = `4` in Script properties, then **Manage deployments > New version**.
 - Test sheet: run dummy teams end to end from the preview site (India and outside India, with and without logo, a rejection).
-- Live sheet: set up fresh (steps 1-5) with `OPEN_AT` = `2026-12-01T14:00:00+05:30`; put the live URL in `site.js` on main.
+- Live sheet: set up fresh (steps 1-5) with `OPEN_AT` = `2026-12-01T19:00:00+05:30`; put the live URL in `site.js` on main.
 - Gmail sends up to about 100 emails a day from a free account: enough for 24 teams plus the waitlist.
