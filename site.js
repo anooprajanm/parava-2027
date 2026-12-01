@@ -313,3 +313,13 @@ const REG = { api: "https://script.google.com/macros/s/AKfycbzkF7lzC7tdQC1whUB23
     }catch(x){track("reg-error",{reason:x&&x.message&&/too large/.test(x.message)?"file too large":"server unreachable"});fail(x&&x.message&&/too large/.test(x.message)?x.message:"We couldn’t reach the registration server. Check your connection and try again. If it keeps failing, message Anand or Manu on WhatsApp.");}
   });
 })();
+
+// Easter egg: a tea leaf hidden in the venue map caption opens a short note.
+(()=>{
+  const leaf=document.querySelector(".leaf"),note=document.getElementById("leaf-note");
+  if(!leaf||!note)return;
+  const set=open=>{note.hidden=!open;leaf.setAttribute("aria-expanded",String(open));if(open)note.querySelector(".leaf-close").focus();};
+  leaf.addEventListener("click",()=>set(note.hidden));
+  note.querySelector(".leaf-close").addEventListener("click",()=>{set(false);leaf.focus();});
+  addEventListener("keydown",e=>{if(e.key==="Escape"&&!note.hidden){set(false);leaf.focus();}});
+})();

@@ -113,3 +113,56 @@ document.querySelectorAll(".hero-photo").forEach(p=>{
   if(!("IntersectionObserver" in window)){if(!held)play();return;}
   new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!held)play();}else if(!v.paused)v.pause();}),{rootMargin:"200px 0px"}).observe(v.closest(".film-band"));
 })();
+
+// Easter egg: the pull. Hold the thrower illustration (or the spacebar near the top of the page),
+// let go when the meter is high, and the disc flies off into the hills. A quick spacebar tap still scrolls.
+(()=>{
+  const art=document.querySelector(".home-hero .hero-art");
+  if(!art)return;
+  const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  art.classList.add("pull-on");
+  art.insertAdjacentHTML("beforeend",
+    '<div class="pull-meter" aria-hidden="true"><span class="pull-label">Pull</span><i><b></b></i></div>'+
+    '<p class="pull-note" role="status" aria-live="polite"></p>');
+  const meter=art.querySelector(".pull-meter"),fill=meter.querySelector("b"),note=art.querySelector(".pull-note");
+  const PERIOD=1500;let t0=0,raf=0,charging=false,flying=false,noteTimer=0,power=0;
+  const best=()=>{try{return +localStorage.getItem("parava-pull-best")||0}catch(e){return 0}};
+  const tick=now=>{const ph=((now-t0)%PERIOD)/PERIOD;power=ph<.5?ph*2:2-ph*2;fill.style.transform=`scaleX(${power.toFixed(3)})`;raf=requestAnimationFrame(tick);};
+  const start=()=>{if(charging||flying)return false;charging=true;clearTimeout(noteTimer);note.classList.remove("on");
+    art.classList.add("pull-charging");t0=performance.now();raf=requestAnimationFrame(tick);return true;};
+  const stop=()=>{charging=false;cancelAnimationFrame(raf);art.classList.remove("pull-charging");fill.style.transform="scaleX(0)";};
+  const say=m=>{const b=best(),line=m<25?`${m} m. Shanked it. Hold and try again.`:m<45?`${m} m. Not bad. Save it for 2 April.`:
+      m<63?`${m} m. That’s a proper pull. See you on 2 April.`:`${m} m. Deep into their end zone. Bring that arm to Munnar.`;
+    if(m>b){try{localStorage.setItem("parava-pull-best",String(m))}catch(e){}}
+    note.innerHTML=`<b>${line}</b><small>${m>b&&b?"New best.":"Your best: "+Math.max(m,b)+" m"}</small>`;
+    note.classList.add("on");noteTimer=setTimeout(()=>note.classList.remove("on"),6000);};
+  const release=()=>{if(!charging)return;const p=power;stop();const m=Math.round(8+p*62);
+    if(calm||!art.animate){say(m);return;}
+    flying=true;const w=art.clientWidth,h=art.clientHeight;
+    const d=document.createElement("span");d.className="pull-disc";d.setAttribute("aria-hidden","true");art.appendChild(d);
+    // from the thrower's hand, up over the sky, down into the hills; longer pulls land smaller and nearer the horizon
+    const sx=.64*w,sy=.21*h,ex=(.72+.2*p)*w,ey=(.95-.12*p)*h,cx=(sx+ex)/2+.05*w,cy=(.02-.3*p)*h,es=1-.72*p;
+    const frames=[];for(let i=0;i<=24;i++){const t=i/24,u=1-t;
+      const x=u*u*sx+2*u*t*cx+t*t*ex,y=u*u*sy+2*u*t*cy+t*t*ey,s=1+(es-1)*t;
+      frames.push({transform:`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%) scale(${s.toFixed(3)}) rotate(${(-12+t*10).toFixed(1)}deg)`});}
+    frames.push({transform:frames[24].transform,opacity:0});
+    const a=d.animate(frames,{duration:900+p*1300,easing:"cubic-bezier(.3,.1,.5,1)",fill:"forwards"});
+    a.onfinish=()=>{d.remove();flying=false;};setTimeout(()=>say(m),(900+p*1300)*.9);};
+  // pointer: press and hold the illustration
+  art.addEventListener("pointerdown",e=>{if(e.button>0)return;if(start()){e.preventDefault();try{art.setPointerCapture(e.pointerId)}catch(x){}}});
+  art.addEventListener("pointerup",release);
+  art.addEventListener("pointercancel",stop);
+  art.addEventListener("contextmenu",e=>{if(charging)e.preventDefault();});
+  art.addEventListener("dragstart",e=>e.preventDefault());
+  // keyboard: hold the spacebar while the illustration is on screen
+  let down=0;
+  addEventListener("keydown",e=>{
+    if(e.code!=="Space"||e.repeat||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+    const t=e.target;if(t!==document.body&&t!==document.documentElement)return;
+    if(document.documentElement.classList.contains("intro-playing"))return;
+    const r=art.getBoundingClientRect();if(r.bottom<60||r.top>innerHeight-60)return;
+    if(start()){e.preventDefault();down=performance.now();}
+  });
+  addEventListener("keyup",e=>{if(e.code!=="Space"||!down)return;const held=performance.now()-down;down=0;
+    if(held<200){stop();scrollBy({top:innerHeight*.8,behavior:calm?"auto":"smooth"});}else release();});
+})();
