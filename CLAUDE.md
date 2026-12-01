@@ -1,0 +1,101 @@
+# Parava 2027 website: shared notes
+
+This file is shared by every agent that edits this repo: Claude Code and Grok bot.
+Both read it before starting and update it before finishing. Anoop owns all decisions.
+The repo is public, so nothing private goes in here: no bank details, phone numbers or personal emails.
+
+## What this is
+- The site for Parava 2027, KoCatchis' ultimate frisbee tournament. Dates: 2-4 April 2027. Venue: High Range Club, Munnar, Kerala.
+- Live at https://paravaultimate.com (GitHub Pages, repo `anooprajanm/parava-2027`, built from `main`, custom domain in `CNAME`).
+- A static site: plain HTML, CSS and JS. No framework, no build step, no npm.
+- Registration opened on 1 December 2026 at 7 PM IST. Teams are now registering through the site.
+
+## Branches and going live
+- **`main` = live.** Every push to `main` goes to paravaultimate.com within about a minute.
+- **`dev` = shared working branch.** Both agents commit and push their work here.
+- **Nothing goes to `main` until Anoop says "Push live"** for that specific change. Approval for one change does not cover the next.
+- To push live once Anoop says so:
+  ```
+  git fetch origin
+  git merge-base --is-ancestor origin/main dev   # must succeed; if not, stop and tell Anoop
+  git push origin dev:main
+  ```
+  Then confirm the GitHub Pages build finished and check the changed pages on the live site (add `?x=<random>` to dodge caches).
+- Never force-push `main` or `dev`. Never rewrite history that is already pushed.
+
+## Every session
+1. **Before you start:** `git fetch origin && git switch dev && git pull --ff-only`. Read this file, including the change log at the bottom.
+2. **While working:** change only what Anoop asked for. Leave neighbouring sections, pages and styles alone.
+3. **Before you finish:** commit, add a line to the change log below, and `git push origin dev`. Nothing should be left only on one machine.
+4. If `git pull` shows the other agent changed the same files, read their change log entry before editing.
+
+## Standing rules from Anoop
+- **Never invent facts.** No made-up numbers, dates, prices, names, rules or claims. If something is unknown, leave it out or mark it TBC and ask Anoop.
+- **Ask one question at a time** when you need answers from Anoop.
+- **Plan and confirm before building** anything bigger than a text fix.
+- **Free solutions only.** No paid services, plugins or hosting.
+- **Never send email automatically** on Anoop's behalf.
+- **Don't change the registration API URL** in `site.js` (see Registration below).
+
+## Writing style for site copy
+- **No en dashes or em dashes anywhere on the site.** Use a plain hyphen for ranges (`2-4 April 2027`) or rewrite the sentence.
+- No exclamation marks, no emoji.
+- Plain, warm, specific. Indian English spelling (organise, colour).
+- Dates as `1 December 2026`. Times as `7 PM IST`. Money as `₹2,000`.
+- Curly apostrophes (’) in visible text, as the existing pages do.
+
+## Files
+| File | What it is |
+|---|---|
+| `index.html`, `home.css`, `home.js` | Home page: intro animation, hero, countdown, hold-to-pull easter egg |
+| `about.html`, `tournament.html` (the "2027" page), `register.html`, `venue.html`, `families.html`, `gallery.html`, `hall-of-fame.html`, `volunteer.html`, `partners.html`, `faq.html`, `contact.html`, `privacy.html`, `404.html` | The other pages. Each page repeats the same nav and footer, so a nav or footer change means editing every page |
+| `styles.css` | Shared styles for all pages |
+| `site.js` | Shared script: nav, analytics, registration form, live team list, tea-leaf easter egg |
+| `assets/` | Images, fonts, video. Photos from 2026 are in `assets/2026/`, team logos in `assets/teams/` |
+| `apps-script/Code.gs`, `apps-script/SETUP.md` | The Google Apps Script behind registration. Editing these files does nothing by itself: the script runs from the Google Sheet, and only Anoop's team can redeploy it |
+| `sitemap.xml`, `robots.txt` | For search engines. Add a page to the sitemap if you add a page |
+| `_config.yml` | Keeps this notes file off the public site. Leave it in place |
+
+## Conventions
+- **Version tags.** CSS and JS are linked with `?v=YYYYMMDD` plus a letter, e.g. `styles.css?v=20261201l`. When you change any CSS or JS file, bump the tag to a new value in **every** `.html` file, or visitors keep the old cached file. Current tag: `20261201l`.
+- **Images.** Resize photos before adding them: about 1600 px on the long side, JPEG quality around 80. Never commit camera originals (they are 5-10 MB). Every `<img>` needs a real `alt`.
+- Keep existing line endings (LF) and indentation. No new libraries or external scripts.
+- Phones matter most: check that a change works at about 375 px wide as well as on desktop.
+- Don't name component part numbers, prices or partner deals that Anoop hasn't published.
+
+## Registration (handle with care)
+- The form on `register.html` posts to a Google Apps Script web app. The URL is `REG.api` at the top of `site.js`, around line 137.
+- **The live site must use the LIVE script URL** (the one starting `AKfycbzkF`). Never replace it.
+- The same script returns the public team list shown on the 2027 page.
+- **Held slots.** 4 of the 24 slots are held for teams based outside India. They are released by setting `HELD_SLOTS` to `0` in the Apps Script properties, which Anoop's team does in Google. The site follows within a minute. `REG.held` in `site.js` is only a fallback.
+- There is a separate preview site (`anooprajanm/parava-preview`), not indexed by search engines, that uses a TEST script URL. Claude keeps it in sync. **Grok: don't push to the preview repo,** and never copy its TEST URL into this repo.
+
+## Analytics and search
+- Umami (free tier) is loaded from `site.js` (`UMAMI` constant). It tracks the registration funnel.
+- Google Search Console is verified by a meta tag in `index.html`, and the sitemap is submitted. Keep that tag in place.
+
+## Easter eggs (don't break them)
+- **Home:** press and hold the thrower illustration in the hero (or hold the spacebar near the top of the page). The disc (`assets/art/pull-disc.png`) flies and a note shows the distance.
+- **Venue:** a small tea leaf at the end of the map caption opens a thank-you note.
+
+## Open decisions (waiting on Anoop)
+Don't fill these in on the site until Anoop answers.
+1. What the registration fee covers, the meal cost, and how athletes opt in to meals
+2. Maximum squad size
+3. Rules and game format
+4. Where to stay (the Venue page says more is coming)
+5. Written venue address
+6. Whether the kids' clinic is confirmed
+7. About page wording: "one field" vs four, "took flight!", and spaced hyphens
+8. Whether to drop "by a date to be announced" from the rules list on the Register page
+
+## Later
+- Add partner logos to `partners.html` as partners sign (deadline for interest: 31 December 2026).
+- Release the held slots when Anoop gives the date.
+
+## Change log
+Newest first. One line per session: date, who, what changed, and whether it is live.
+- 2026-12-01, Claude: set up this shared notes file, the `dev` branch and `_config.yml`. Not live yet: `main` gets them on the next "Push live".
+- 2026-12-01, Claude: removed the 2026 cities list from the 2027 page and swapped the About page team photo to `assets/2026/p26-3624.jpg`. Live (`c0f94e8`).
+- 2026-12-01, Claude: added both easter eggs. Made the held-slot and Register wording formal and removed the refund line. Live.
+- 2026-12-01, Claude: opened registration with the live Apps Script, added the countdown, Umami and Search Console, and redesigned the Partners page. Live.
