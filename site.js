@@ -185,7 +185,7 @@ const REG = { api: "https://script.google.com/macros/s/AKfycbzkF7lzC7tdQC1whUB23
     // slots held for teams based outside India: how many are still free (0 once released)
     const heldEl=lists.querySelector("[data-tl-held]");
     if(heldEl){const held=typeof state.held==="number"?state.held:REG.held,free=Math.max(0,held-conf.filter(t=>t.country).length);
-      heldEl.hidden=!held;heldEl.textContent=`${held} ${held===1?"slot is":"slots are"} held for teams based outside India, ${free} still open. Any not taken by a date to be announced go to the waitlist.`;}
+      heldEl.hidden=!held;heldEl.textContent=`${held} ${held===1?"slot is":"slots are"} reserved for teams based outside India, of which ${free} ${free===1?"remains":"remain"} available. Slots not taken by a date to be announced will be released to the waitlist.`;}
   };
   const status=form&&document.querySelector("[data-reg-status]"),fields=form&&form.querySelector("[data-reg-fields]");
   const applyOpen=()=>{
