@@ -13,6 +13,8 @@ The repo is public, so nothing private goes in here: no bank details, phone numb
 ## Branches and going live
 - **`main` = live.** Every push to `main` goes to paravaultimate.com within about a minute.
 - **`dev` = shared working branch.** Both agents commit and push their work here.
+- **Every push to `dev` updates the preview site** at https://anooprajanm.github.io/parava-preview/ within about 2 minutes (workflow `.github/workflows/preview.yml`). Anoop checks it there. After pushing, tell Anoop what to look at and on which page. If the "Preview from dev" run fails (Actions tab), say so.
+- What Anoop has not yet approved is listed at https://github.com/anooprajanm/parava-2027/compare/main...dev
 - **Nothing goes to `main` until Anoop says "Push live"** for that specific change. Approval for one change does not cover the next.
 - To push live once Anoop says so:
   ```
@@ -55,6 +57,7 @@ The repo is public, so nothing private goes in here: no bank details, phone numb
 | `apps-script/Code.gs`, `apps-script/SETUP.md` | The Google Apps Script behind registration. Editing these files does nothing by itself: the script runs from the Google Sheet, and only Anoop's team can redeploy it |
 | `sitemap.xml`, `robots.txt` | For search engines. Add a page to the sitemap if you add a page |
 | `_config.yml` | Keeps this notes file off the public site. Leave it in place |
+| `.github/workflows/preview.yml` | Rebuilds the preview site on every push to `dev` |
 
 ## Conventions
 - **Version tags.** CSS and JS are linked with `?v=YYYYMMDD` plus a letter, e.g. `styles.css?v=20261201l`. When you change any CSS or JS file, bump the tag to a new value in **every** `.html` file, or visitors keep the old cached file. Current tag: `20261201l`.
@@ -68,7 +71,7 @@ The repo is public, so nothing private goes in here: no bank details, phone numb
 - **The live site must use the LIVE script URL** (the one starting `AKfycbzkF`). Never replace it.
 - The same script returns the public team list shown on the 2027 page.
 - **Held slots.** 4 of the 24 slots are held for teams based outside India. They are released by setting `HELD_SLOTS` to `0` in the Apps Script properties, which Anoop's team does in Google. The site follows within a minute. `REG.held` in `site.js` is only a fallback.
-- There is a separate preview site (`anooprajanm/parava-preview`), not indexed by search engines, that uses a TEST script URL. Claude keeps it in sync. **Grok: don't push to the preview repo,** and never copy its TEST URL into this repo.
+- The preview site (`anooprajanm/parava-preview`) is built automatically from `dev`. The workflow hides it from search engines and switches registration to the TEST script URL, so test sign-ups never reach the live sheet. Nobody edits the preview repo by hand. Don't change the workflow without asking Anoop, and never put the TEST URL in `site.js`.
 
 ## Analytics and search
 - Umami (free tier) is loaded from `site.js` (`UMAMI` constant). It tracks the registration funnel.
@@ -95,6 +98,7 @@ Don't fill these in on the site until Anoop answers.
 
 ## Change log
 Newest first. One line per session: date, who, what changed, and whether it is live.
+- 2026-12-01, Claude: added the workflow that rebuilds the preview site from `dev` on every push. Not live (it only runs on `dev`).
 - 2026-12-01, Claude: set up this shared notes file, the `dev` branch and `_config.yml`. Not live yet: `main` gets them on the next "Push live".
 - 2026-12-01, Claude: removed the 2026 cities list from the 2027 page and swapped the About page team photo to `assets/2026/p26-3624.jpg`. Live (`c0f94e8`).
 - 2026-12-01, Claude: added both easter eggs. Made the held-slot and Register wording formal and removed the refund line. Live.

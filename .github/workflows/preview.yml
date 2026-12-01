@@ -1,0 +1,74 @@
+# Every push to dev rebuilds the preview site (anooprajanm.github.io/parava-preview)
+# so Anoop can check changes before saying "Push live".
+# The preview copy is hidden from search engines and sends registrations to the TEST sheet.
+# Needs the repo secret PREVIEW_TOKEN: a fine-grained token with Contents read/write on parava-preview only.
+name: Preview from dev
+
+on:
+  push:
+    branches: [dev]
+  workflow_dispatch:
+
+concurrency:
+  group: preview
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out dev
+        uses: actions/checkout@v4
+        with:
+          path: site
+
+      - name: Check out the preview repo
+        uses: actions/checkout@v4
+        with:
+          repository: anooprajanm/parava-preview
+          token: ${{ secrets.PREVIEW_TOKEN }}
+          path: preview
+
+      - name: Build the preview copy
+        env:
+          TEST_API: https://script.google.com/macros/s/AKfycbzLOMzcJAK-pyQA3tQasi3oVNXpitBGqhMEimQ7FJdfHf7TE_2ly4nGG36tNH9iPM-C/exec
+          PREVIEW_URL: https://anooprajanm.github.io/parava-preview/
+        run: |
+          set -e
+          # replace the preview's files with dev's, keeping its git history
+          find preview -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          rsync -a --exclude .git --exclude .github --exclude CNAME --exclude CLAUDE.md --exclude apps-script site/ preview/
+          cd preview
+          python3 - <<'EOF'
+          import glob, io, os, re, sys
+          test, url = os.environ["TEST_API"], os.environ["PREVIEW_URL"]
+          for p in glob.glob("*.html"):
+              s = io.open(p, encoding="utf-8").read()
+              if 'name="robots"' not in s:
+                  s = s.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">', 1)
+              # share previews (og:url, og:image) point at the preview, not the live domain
+              s = re.sub(r'(<meta property="og:[a-z:]+" content=")https://paravaultimate\.com/', r'\1' + url, s)
+              io.open(p, "w", encoding="utf-8").write(s)
+          js = io.open("site.js", encoding="utf-8").read()
+          js2, n = re.subn(r'const REG = \{ api: "[^"]*"', 'const REG = { api: "' + test + '"', js, count=1)
+          if n != 1:
+              sys.exit("Could not find REG.api in site.js; preview not updated")
+          io.open("site.js", "w", encoding="utf-8").write(js2)
+          io.open("robots.txt", "w", encoding="utf-8").write("User-agent: *\nDisallow: /\n")
+          EOF
+          # safety checks: never publish the preview with the live sheet, or indexable
+          if grep -q "AKfycbzkF" site.js; then echo "Live registration URL found in preview"; exit 1; fi
+          for f in *.html; do grep -q 'name="robots" content="noindex"' "$f" || { echo "noindex missing in $f"; exit 1; }; done
+
+      - name: Publish the preview
+        run: |
+          cd preview
+          git config user.name "parava-preview-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Preview already up to date"; exit 0; fi
+          git commit -q -m "Preview of parava-2027 dev @ ${GITHUB_SHA::7}"
+          git push -q origin HEAD
