@@ -106,7 +106,7 @@ Don't fill these in on the site until Anoop answers.
 
 ## Change log
 Newest first. One line per session: date, who, what changed, and whether it is live.
-- 2026-12-01, Claude: 2027 page shows an India map beside the confirmed list, with a dot per city (number when more than one team), no city names on the map. Version tag 20261201q. Not live: on `dev` for preview.
+- 2026-12-01, Claude: 2027 page shows an India map beside the confirmed list, with a dot per city (number when more than one team), no city names on the map. Version tag 20261201q. Live (`0ec60ec`).
 - 2026-12-01, Claude: 2027 page team list hides every team name and logo except the two hosts: teams show as "Team from <city>" (country underneath for teams outside India) in all three lists. Switch: `REG.reveal` in `site.js`, set to `true` only when Anoop says names can go public. Names still travel in the Apps Script data. Version tag 20261201o. Live (`0cc0bfb`).
 - 2026-12-01, Grok: added the registration deadline (15 January 2027 at 7 PM IST) to the Register page intro and rules, the 2027 page registration band, the FAQ and the home countdown label; bumped version tag to 20261201m. Live (`21078fa`).
 - 2026-12-01, Grok: Home page countdown label keeps "1 December" on one line on phones (non-breaking space). Live (`9070ea0`).
