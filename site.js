@@ -134,7 +134,9 @@ document.addEventListener("click",e=>{
 // REG.api is the Apps Script web app URL (apps-script/SETUP.md): the test deployment on the preview site,
 // the live deployment on paravaultimate.com. The server's OPEN_AT decides when registration opens;
 // REG.openAt is only the fallback when the server can't be reached.
-const REG = { api: "https://script.google.com/macros/s/AKfycbzkF7lzC7tdQC1whUB23ey50fKUNwJ-6pIBR7_rmicMuxMKJRL7fX-pHzmdSaqNtmY/exec", openAt: new Date("2026-12-01T19:00:00+05:30"), cap: 24, held: 4 };
+const REG = { api: "https://script.google.com/macros/s/AKfycbzkF7lzC7tdQC1whUB23ey50fKUNwJ-6pIBR7_rmicMuxMKJRL7fX-pHzmdSaqNtmY/exec", openAt: new Date("2026-12-01T19:00:00+05:30"), cap: 24, held: 4, reveal: false };
+// REG.reveal: false = every team except the two hosts shows as "Team from <city>" with no name or logo.
+// Set it to true only when Anoop says the team names can go public.
 // Home hero: countdown to registration opening (visitor's clock; the form itself unlocks on the server's clock)
 (function(){
   const box=document.querySelector("[data-regcount]");if(!box)return;
@@ -166,8 +168,8 @@ const REG = { api: "https://script.google.com/macros/s/AKfycbzkF7lzC7tdQC1whUB23
   const HOST_LOGOS={kocatchis:"assets/teams/kocatchis.png",kiducatchis:"assets/teams/kiducatchis.png?v=2"};
   const card=t=>{const li=document.createElement("li");li.className="team";
     if(t.host&&!t.logo)t={...t,logo:HOST_LOGOS[String(t.team).toLowerCase()]||""};
-    // teams awaiting verification or on the waitlist show only their city: no name, no logo
-    if(t.status==="Pending"||t.status==="Waitlist")t={status:t.status,team:t.city?"Team from "+t.city:"Team",city:"",country:t.country,logo:""};
+    // until REG.reveal is true, teams other than the hosts show only their city: no name, no logo
+    if(!REG.reveal&&!t.host)t={status:t.status,team:t.city?"Team from "+t.city:"Team",city:"",country:t.country,logo:""};
     const logo=document.createElement("div");logo.className="team-logo";
     const none=()=>{logo.innerHTML=disc;logo.classList.add("none");};
     if(t.logo){const img=new Image();img.alt="";img.loading="lazy";img.decoding="async";img.referrerPolicy="no-referrer";img.onerror=none;img.src=t.logo;logo.append(img);}else none();
