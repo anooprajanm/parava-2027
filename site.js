@@ -176,6 +176,35 @@ const REG = { api: "https://script.google.com/macros/s/AKfycbzkF7lzC7tdQC1whUB23
     const txt=document.createElement("div"),n=document.createElement("b");n.textContent=t.team;txt.append(n);
     const where=[t.city,t.country,t.host&&String(t.team).toLowerCase()==="kocatchis"?"host team":""].filter(Boolean).join(", ");if(where){const s=document.createElement("span");s.textContent=where;txt.append(s);}
     li.append(logo,txt);return li;};
+  // map of India on the 2027 page: a dot on each city with confirmed teams, the number when more than one.
+  // A city shows only if it is in CITIES below (latitude, longitude); add new ones as teams are confirmed.
+  // Spellings are matched in lower case with spaces and punctuation removed; ALIASES maps other spellings to the same city.
+  const CITIES={kochi:["Kochi",9.93,76.27],bangalore:["Bangalore",12.97,77.59],goa:["Goa",15.49,73.83],pune:["Pune",18.52,73.86],ahmedabad:["Ahmedabad",23.02,72.57],
+    udumalpet:["Udumalpet",10.58,77.25],chennai:["Chennai",13.08,80.27],mumbai:["Mumbai",19.08,72.88],hyderabad:["Hyderabad",17.39,78.49],delhi:["Delhi",28.61,77.21],
+    gurgaon:["Gurugram",28.46,77.03],noida:["Noida",28.54,77.39],kolkata:["Kolkata",22.57,88.36],chandigarh:["Chandigarh",30.73,76.78],trivandrum:["Thiruvananthapuram",8.52,76.94],
+    calicut:["Kozhikode",11.26,75.78],thrissur:["Thrissur",10.53,76.21],coimbatore:["Coimbatore",11.02,76.96],mysore:["Mysuru",12.30,76.64],mangalore:["Mangaluru",12.91,74.86],
+    pondicherry:["Puducherry",11.94,79.81],auroville:["Auroville",12.01,79.81],jaipur:["Jaipur",26.91,75.79],bhubaneswar:["Bhubaneswar",20.30,85.82],guwahati:["Guwahati",26.14,91.74],
+    shillong:["Shillong",25.58,91.89],dehradun:["Dehradun",30.32,78.03],lucknow:["Lucknow",26.85,80.95],indore:["Indore",22.72,75.86],bhopal:["Bhopal",23.26,77.41],
+    nagpur:["Nagpur",21.15,79.09],surat:["Surat",21.17,72.83],vadodara:["Vadodara",22.31,73.18],vizag:["Visakhapatnam",17.69,83.22],vijayawada:["Vijayawada",16.51,80.65],
+    madurai:["Madurai",9.93,78.12],trichy:["Tiruchirappalli",10.79,78.70],kottayam:["Kottayam",9.59,76.52],kannur:["Kannur",11.87,75.37],palakkad:["Palakkad",10.79,76.65],
+    munnar:["Munnar",10.09,77.06],manipal:["Manipal",13.35,74.79],hubli:["Hubballi",15.36,75.12],belgaum:["Belagavi",15.85,74.50],nashik:["Nashik",20.00,73.79],
+    mohali:["Mohali",30.70,76.72],kodaikanal:["Kodaikanal",10.24,77.49],ooty:["Ooty",11.41,76.70],vellore:["Vellore",12.92,79.13],srinagar:["Srinagar",34.08,74.80],
+    patna:["Patna",25.59,85.14],ranchi:["Ranchi",23.34,85.31],raipur:["Raipur",21.25,81.63],amritsar:["Amritsar",31.63,74.87],ludhiana:["Ludhiana",30.90,75.86]};
+  const ALIASES={cochin:"kochi",ernakulam:"kochi",bengaluru:"bangalore",panaji:"goa",panjim:"goa",margao:"goa",udumalaipettai:"udumalpet",madras:"chennai",bombay:"mumbai",
+    newdelhi:"delhi",gurugram:"gurgaon",calcutta:"kolkata",thiruvananthapuram:"trivandrum",kozhikode:"calicut",mysuru:"mysore",mangaluru:"mangalore",puducherry:"pondicherry",
+    visakhapatnam:"vizag",tiruchirappalli:"trichy",hubballi:"hubli",belagavi:"belgaum",udhagamandalam:"ooty",baroda:"vadodara",trichur:"thrissur"};
+  const MAP={minx:68.143403,maxy:37.054484,k:36.912293,cos:0.927184};   // must match the outline in tournament.html
+  const cityKey=c=>{const k=String(c||"").split(",")[0].toLowerCase().replace(/[^a-z]/g,"");return CITIES[k]?k:ALIASES[k]||"";};
+  const drawMap=conf=>{const fig=lists.querySelector("[data-tl-map]");if(!fig)return;
+    const count={};conf.filter(t=>!t.country).forEach(t=>{const k=cityKey(t.city);if(k)count[k]=(count[k]||0)+1;});
+    const keys=Object.keys(count).sort((a,b)=>CITIES[b][1]-CITIES[a][1]);fig.hidden=!keys.length;if(!keys.length)return;
+    const ns="http://www.w3.org/2000/svg",el=(n,a)=>{const e=document.createElementNS(ns,n);for(const k in a)e.setAttribute(k,a[k]);return e;};
+    fig.querySelector("[data-map-dots]").replaceChildren(...keys.map(k=>{const [name,lat,lon]=CITIES[k],n=count[k];
+      const x=((lon-MAP.minx)*MAP.cos*MAP.k).toFixed(1),y=((MAP.maxy-lat)*MAP.k).toFixed(1),r=n>1?30:18,g=el("g",{class:"dot"});
+      g.append(el("circle",{cx:x,cy:y,r}));
+      if(n>1){const t=el("text",{class:"n",x,y});t.textContent=n;g.append(t);}
+      const c=el("text",{class:"c",x:+x+r+10,y:+y+12});c.textContent=name;g.append(c);return g;}));
+    fig.querySelector("svg").setAttribute("aria-label","Map of India with the cities of confirmed teams: "+keys.map(k=>CITIES[k][0]+(count[k]>1?" ("+count[k]+" teams)":"")).join(", "));};
   const render=()=>{
     if(!lists||!state||!Array.isArray(state.teams))return;
     ["Confirmed","Pending","Waitlist"].forEach(s=>{
@@ -185,6 +214,7 @@ const REG = { api: "https://script.google.com/macros/s/AKfycbzkF7lzC7tdQC1whUB23
       const empty=lists.querySelector(`[data-tl-empty="${s}"]`);if(empty)empty.hidden=!!items.length;
     });
     const conf=state.teams.filter(t=>t.status==="Confirmed");
+    drawMap(conf);
     lists.querySelector("[data-tl-count]").textContent=conf.length+" of "+(state.cap||REG.cap)+" slots confirmed";
     // slots held for teams based outside India: how many are still free (0 once released)
     const heldEl=lists.querySelector("[data-tl-held]");

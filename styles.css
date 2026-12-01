@@ -657,6 +657,16 @@ h1,h2{line-height:1}
 .team-grid.queue .team::before{content:counter(q);flex:none;min-width:1.6rem;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
 .team-grid.queue .team-logo{width:48px;height:48px;border-radius:10px}
 @media (max-width:560px){.team-grid{grid-template-columns:1fr}}
+/* 2027 page: map of the cities confirmed teams come from */
+.tl-body{display:grid;gap:1.5rem;align-items:start}
+@media (min-width:900px){.tl-body:has(.tl-map:not([hidden])){grid-template-columns:minmax(0,22rem) minmax(0,1fr)}.tl-body .team-grid{grid-template-columns:repeat(auto-fill,minmax(14rem,1fr))}}
+.tl-map{margin:1.25rem 0 0;width:100%;max-width:22rem;justify-self:center}
+.tl-map svg{width:100%;height:auto;overflow:visible}
+.tl-map .land{fill:var(--hill-2);stroke:var(--hill-4);stroke-width:2;stroke-linejoin:round}
+.tl-map .dot circle{fill:var(--disc);stroke:var(--ink);stroke-width:4}
+.tl-map .dot .n{font:800 34px var(--font-h);fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.tl-map .dot .c{font:700 34px var(--font-b);fill:var(--head);paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round}
+.tl-map figcaption{margin-top:.5rem;color:var(--muted);font-size:.95rem;text-align:center}
 
 /* ---------- register page ---------- */
 .reg-steps{list-style:none;counter-reset:s;margin:2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}

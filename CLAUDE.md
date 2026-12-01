@@ -60,7 +60,7 @@ The repo is public, so nothing private goes in here: no bank details, phone numb
 | `.github/workflows/preview.yml` | Rebuilds the preview site on every push to `dev` |
 
 ## Conventions
-- **Version tags.** CSS and JS are linked with `?v=YYYYMMDD` plus a letter, e.g. `styles.css?v=20261201m`. When you change any CSS or JS file, bump the tag to a new value in **every** `.html` file, or visitors keep the old cached file. Current tag: `20261201o`.
+- **Version tags.** CSS and JS are linked with `?v=YYYYMMDD` plus a letter, e.g. `styles.css?v=20261201m`. When you change any CSS or JS file, bump the tag to a new value in **every** `.html` file, or visitors keep the old cached file. Current tag: `20261201p`.
 - **Images.** Resize photos before adding them: about 1600 px on the long side, JPEG quality around 80. Never commit camera originals (they are 5-10 MB). Every `<img>` needs a real `alt`.
 - Keep existing line endings (LF) and indentation. No new libraries or external scripts.
 - Phones matter most: check that a change works at about 375 px wide as well as on desktop.
@@ -79,6 +79,11 @@ The repo is public, so nothing private goes in here: no bank details, phone numb
 
 ## Team names hidden until Anoop says so
 - The public team list shows every team except the two hosts as "Team from <city>". `REG.reveal` in `site.js` turns names and logos back on. Don't set it to `true` without Anoop's go-ahead.
+
+## Map of confirmed teams (2027 page)
+- An India map next to the confirmed list puts a dot on each city with confirmed teams, with the number when a city has more than one. Hosts count. Teams with a country (outside India) are left off until we switch to a world map.
+- A city shows only if it is in `CITIES` in `site.js` (name, latitude, longitude). Other spellings go in `ALIASES`. When a team is confirmed from a new city, add it there.
+- The outline is Natural Earth's India-view boundary (public domain), simplified and inlined in `tournament.html`. Keep India's official boundary if it is ever redrawn. `MAP` in `site.js` must match the outline.
 
 ## Easter eggs (don't break them)
 - **Home:** press and hold the thrower illustration in the hero (or hold the spacebar near the top of the page). The disc (`assets/art/pull-disc.png`) flies and a note shows the distance.
@@ -101,6 +106,7 @@ Don't fill these in on the site until Anoop answers.
 
 ## Change log
 Newest first. One line per session: date, who, what changed, and whether it is live.
+- 2026-12-01, Claude: 2027 page shows an India map beside the confirmed list, with a dot per city (number when more than one team). Version tag 20261201p. Not live: on `dev` for preview.
 - 2026-12-01, Claude: 2027 page team list hides every team name and logo except the two hosts: teams show as "Team from <city>" (country underneath for teams outside India) in all three lists. Switch: `REG.reveal` in `site.js`, set to `true` only when Anoop says names can go public. Names still travel in the Apps Script data. Version tag 20261201o. Live (`0cc0bfb`).
 - 2026-12-01, Grok: added the registration deadline (15 January 2027 at 7 PM IST) to the Register page intro and rules, the 2027 page registration band, the FAQ and the home countdown label; bumped version tag to 20261201m. Live (`21078fa`).
 - 2026-12-01, Grok: Home page countdown label keeps "1 December" on one line on phones (non-breaking space). Live (`9070ea0`).
