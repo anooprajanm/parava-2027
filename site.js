@@ -141,7 +141,7 @@ const REG = { api: "https://script.google.com/macros/s/AKfycbzkF7lzC7tdQC1whUB23
   const parts={d:box.querySelector('[data-rc="d"]'),h:box.querySelector('[data-rc="h"]'),m:box.querySelector('[data-rc="m"]'),s:box.querySelector('[data-rc="s"]')};
   let timer=0;
   const step=()=>{let ms=REG.openAt-Date.now();
-    if(ms<=0){box.classList.add("is-open");box.querySelector(".rc-label").textContent="Registration is open";clearInterval(timer);return;}
+    if(ms<=0){box.classList.add("is-open");box.querySelector(".rc-label").textContent="Registration is open until 15\u00a0January 2027 at 7\u00a0PM\u00a0IST";clearInterval(timer);return;}
     const d=Math.floor(ms/864e5);ms-=d*864e5;const h=Math.floor(ms/36e5);ms-=h*36e5;const m=Math.floor(ms/6e4);ms-=m*6e4;const sec=Math.floor(ms/1e3);
     parts.d.textContent=d;parts.h.textContent=String(h).padStart(2,"0");parts.m.textContent=String(m).padStart(2,"0");parts.s.textContent=String(sec).padStart(2,"0");
     box.hidden=false;};
@@ -196,7 +196,7 @@ const REG = { api: "https://script.google.com/macros/s/AKfycbzkF7lzC7tdQC1whUB23
     if(form&&!form.dataset.sending){
       fields.disabled=!(open&&api);
       status.textContent=!open?"Registration opens on "+when(openAt())+". The form unlocks then, without reloading the page."
-        :api?"Registration is open. Teams are queued in the order the form reaches us.":"Registration is open, but the form isn’t connected yet. Please check back shortly.";
+        :api?"Registration is open until 15\u00a0January 2027 at 7\u00a0PM\u00a0IST. Teams are queued in the order the form reaches us.":"Registration is open, but the form isn’t connected yet. Please check back shortly.";
     }
   };
   const load=()=>{if(!api)return Promise.resolve();lastLoad=Date.now();const t0=Date.now();
