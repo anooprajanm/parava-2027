@@ -195,6 +195,42 @@ const REG = { api: "https://script.google.com/macros/s/AKfycbzkF7lzC7tdQC1whUB23
     visakhapatnam:"vizag",tiruchirappalli:"trichy",hubballi:"hubli",belagavi:"belgaum",udhagamandalam:"ooty",baroda:"vadodara",trichur:"thrissur"};
   const MAP={minx:68.143403,maxy:37.054484,k:36.912293,cos:0.927184};   // must match the outline in tournament.html
   const cityKey=c=>{const k=String(c||"").split(",")[0].toLowerCase().replace(/[^a-z]/g,"");return CITIES[k]?k:ALIASES[k]||"";};
+  // 2027 page, confirmed list: numbered hint cards with line art of the team's city, then locked slots and a "+N more" card.
+  // City art lives in assets/cities/<key>.svg (key = the CITIES key); add the key to ART when a new file is added.
+  // Cities without art, and teams outside India, get the generic hills-and-disc picture.
+  const ART=["kochi","bangalore","goa","pune","ahmedabad"],artText={},artReq={};
+  const GENERIC='<svg viewBox="0 0 160 100" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="104" cy="30" rx="19" ry="7.5" style="fill:var(--disc)"/><ellipse cx="104" cy="28" rx="11" ry="3.5"/><path d="M38 52Q56 42 78 34" stroke-dasharray="2 6"/><path d="M8 70C34 44 60 46 84 62S136 62 152 56"/><path d="M8 90C40 68 76 70 104 82S140 86 152 80"/></g></svg>';
+  const LOCK='<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="12" y="21" width="24" height="18" rx="4"/><path d="M17 21v-5a7 7 0 0 1 14 0v5"/><circle cx="24" cy="30" r="2"/></svg>';
+  const setArt=(box,key)=>{
+    if(artText[key]){box.innerHTML=artText[key];return;}
+    box.innerHTML=GENERIC;if(!ART.includes(key))return;
+    (artReq[key]=artReq[key]||fetch("assets/cities/"+key+".svg").then(r=>r.ok?r.text():"").then(x=>{if(/^\s*<svg/.test(x))artText[key]=x;}).catch(()=>{}))
+      .then(()=>{if(artText[key])box.innerHTML=artText[key];});};
+  const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;};
+  // seen: places already shown, so a second team from the same place reads "Another team from ..."
+  const hintCard=(t,n,seen)=>{
+    if(t.host&&!t.logo)t={...t,logo:HOST_LOGOS[String(t.team).toLowerCase()]||""};
+    const li=el("li","hint"),art=el("div","hint-art"),body=el("div","hint-body"),key=t.country?"":cityKey(t.city);
+    const city=CITIES[cityKey(t.city)]?CITIES[cityKey(t.city)][0]:String(t.city||"").trim();
+    const place=[city,t.country].filter((x,i,a)=>x&&a.indexOf(x)===i).join(", "),id=(t.country?"o:"+t.country+"|":"")+(cityKey(t.city)||city).toLowerCase();
+    if(t.host||REG.reveal){
+      // hosts (and every team once REG.reveal is true) keep their name and logo
+      const fallback=()=>{art.classList.remove("logo");setArt(art,key);};
+      if(t.logo){art.classList.add("logo");const img=new Image();img.alt=t.team+" logo";img.loading="lazy";img.decoding="async";img.referrerPolicy="no-referrer";img.onerror=fallback;img.src=t.logo;art.append(img);}else fallback();
+      body.append(el("b","",t.team));
+      const where=[place,t.host?"host team":""].filter(Boolean).join(", ");if(where)body.append(el("span","",where));
+    }else{
+      setArt(art,key);
+      body.append(document.createTextNode((seen[id]?"Another team":"A team")+" from "),el("b","",place||"a city to be named"),document.createTextNode(" is in"));
+    }
+    seen[id]=1;li.append(el("span","hint-n",n),art,body);return li;};
+  const lockedCard=n=>{const li=el("li","hint locked"),art=el("div","hint-art");art.innerHTML=LOCK;
+    const body=el("div","hint-body","Team "+n);body.append(el("span","sr"," (slot still open)"));li.append(el("span","hint-n",n),art,body);return li;};
+  const hintCards=(conf,cap)=>{const seen={},free=Math.max(0,cap-conf.length),locked=Math.min(4,free),more=free-locked;
+    const out=conf.map((t,i)=>hintCard(t,i+1,seen));
+    for(let i=0;i<locked;i++)out.push(lockedCard(conf.length+1+i));
+    if(more>0)out.push(el("li","hint more","+"+more+" more"));
+    return out;};
   const drawMap=conf=>{const fig=lists.querySelector("[data-tl-map]");if(!fig)return;
     const count={};conf.filter(t=>!t.country).forEach(t=>{const k=cityKey(t.city);if(k)count[k]=(count[k]||0)+1;});
     const keys=Object.keys(count).sort((a,b)=>CITIES[b][1]-CITIES[a][1]);fig.hidden=!keys.length;if(!keys.length)return;
@@ -207,15 +243,17 @@ const REG = { api: "https://script.google.com/macros/s/AKfycbzkF7lzC7tdQC1whUB23
     fig.querySelector("svg").setAttribute("aria-label","Map of India with the cities of confirmed teams: "+keys.map(k=>CITIES[k][0]+(count[k]>1?" ("+count[k]+" teams)":"")).join(", "));};
   const render=()=>{
     if(!lists||!state||!Array.isArray(state.teams))return;
-    ["Confirmed","Pending","Waitlist"].forEach(s=>{
+    ["Pending","Waitlist"].forEach(s=>{
       const items=state.teams.filter(t=>t.status===s);
       lists.querySelector(`[data-tl="${s}"]`).replaceChildren(...items.map(card));
       const wrap=lists.querySelector(`[data-tl-wrap="${s}"]`);if(wrap)wrap.hidden=!items.length;
-      const empty=lists.querySelector(`[data-tl-empty="${s}"]`);if(empty)empty.hidden=!!items.length;
     });
-    const conf=state.teams.filter(t=>t.status==="Confirmed");
+    const conf=state.teams.filter(t=>t.status==="Confirmed"),cap=state.cap||REG.cap;
+    lists.querySelector('[data-tl="Confirmed"]').replaceChildren(...hintCards(conf,cap));
+    const empty=lists.querySelector('[data-tl-empty="Confirmed"]');if(empty)empty.hidden=!!conf.length;
     drawMap(conf);
-    lists.querySelector("[data-tl-count]").textContent=conf.length+" of "+(state.cap||REG.cap)+" slots confirmed";
+    lists.querySelector("[data-tl-count]").textContent=cap+" slots. "+(conf.length>=cap?"All "+cap+" confirmed.":conf.length+" confirmed. "+(cap-conf.length)+" to go.");
+    const intro=lists.querySelector("[data-tl-intro]");if(intro)intro.hidden=!!REG.reveal;
     // slots held for teams based outside India: how many are still free (0 once released)
     const heldEl=lists.querySelector("[data-tl-held]");
     if(heldEl){const held=typeof state.held==="number"?state.held:REG.held,free=Math.max(0,held-conf.filter(t=>t.country).length);
