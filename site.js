@@ -199,11 +199,11 @@ const REG = { api: "https://script.google.com/macros/s/AKfycbzkF7lzC7tdQC1whUB23
     const count={};conf.filter(t=>!t.country).forEach(t=>{const k=cityKey(t.city);if(k)count[k]=(count[k]||0)+1;});
     const keys=Object.keys(count).sort((a,b)=>CITIES[b][1]-CITIES[a][1]);fig.hidden=!keys.length;if(!keys.length)return;
     const ns="http://www.w3.org/2000/svg",el=(n,a)=>{const e=document.createElementNS(ns,n);for(const k in a)e.setAttribute(k,a[k]);return e;};
-    fig.querySelector("[data-map-dots]").replaceChildren(...keys.map(k=>{const [name,lat,lon]=CITIES[k],n=count[k];
+    fig.querySelector("[data-map-dots]").replaceChildren(...keys.map(k=>{const [,lat,lon]=CITIES[k],n=count[k];
       const x=((lon-MAP.minx)*MAP.cos*MAP.k).toFixed(1),y=((MAP.maxy-lat)*MAP.k).toFixed(1),r=n>1?30:18,g=el("g",{class:"dot"});
       g.append(el("circle",{cx:x,cy:y,r}));
       if(n>1){const t=el("text",{class:"n",x,y});t.textContent=n;g.append(t);}
-      const c=el("text",{class:"c",x:+x+r+10,y:+y+12});c.textContent=name;g.append(c);return g;}));
+      return g;}));
     fig.querySelector("svg").setAttribute("aria-label","Map of India with the cities of confirmed teams: "+keys.map(k=>CITIES[k][0]+(count[k]>1?" ("+count[k]+" teams)":"")).join(", "));};
   const render=()=>{
     if(!lists||!state||!Array.isArray(state.teams))return;
