@@ -166,6 +166,8 @@ const REG = { api: "https://script.google.com/macros/s/AKfycbzkF7lzC7tdQC1whUB23
   const HOST_LOGOS={kocatchis:"assets/teams/kocatchis.png",kiducatchis:"assets/teams/kiducatchis.png?v=2"};
   const card=t=>{const li=document.createElement("li");li.className="team";
     if(t.host&&!t.logo)t={...t,logo:HOST_LOGOS[String(t.team).toLowerCase()]||""};
+    // teams awaiting verification or on the waitlist show only their city: no name, no logo
+    if(t.status==="Pending"||t.status==="Waitlist")t={status:t.status,team:t.city?"Team from "+t.city:"Team",city:"",country:t.country,logo:""};
     const logo=document.createElement("div");logo.className="team-logo";
     const none=()=>{logo.innerHTML=disc;logo.classList.add("none");};
     if(t.logo){const img=new Image();img.alt="";img.loading="lazy";img.decoding="async";img.referrerPolicy="no-referrer";img.onerror=none;img.src=t.logo;logo.append(img);}else none();

@@ -60,7 +60,7 @@ The repo is public, so nothing private goes in here: no bank details, phone numb
 | `.github/workflows/preview.yml` | Rebuilds the preview site on every push to `dev` |
 
 ## Conventions
-- **Version tags.** CSS and JS are linked with `?v=YYYYMMDD` plus a letter, e.g. `styles.css?v=20261201m`. When you change any CSS or JS file, bump the tag to a new value in **every** `.html` file, or visitors keep the old cached file. Current tag: `20261201m`.
+- **Version tags.** CSS and JS are linked with `?v=YYYYMMDD` plus a letter, e.g. `styles.css?v=20261201m`. When you change any CSS or JS file, bump the tag to a new value in **every** `.html` file, or visitors keep the old cached file. Current tag: `20261201n`.
 - **Images.** Resize photos before adding them: about 1600 px on the long side, JPEG quality around 80. Never commit camera originals (they are 5-10 MB). Every `<img>` needs a real `alt`.
 - Keep existing line endings (LF) and indentation. No new libraries or external scripts.
 - Phones matter most: check that a change works at about 375 px wide as well as on desktop.
@@ -98,6 +98,7 @@ Don't fill these in on the site until Anoop answers.
 
 ## Change log
 Newest first. One line per session: date, who, what changed, and whether it is live.
+- 2026-12-01, Claude: 2027 page team list shows teams awaiting verification and on the waitlist as "Team from <city>" with no name or logo; confirmed teams unchanged. Names still travel in the Apps Script data. Version tag 20261201n. Not live yet.
 - 2026-12-01, Grok: added the registration deadline (15 January 2027 at 7 PM IST) to the Register page intro and rules, the 2027 page registration band, the FAQ and the home countdown label; bumped version tag to 20261201m. Live (`21078fa`).
 - 2026-12-01, Grok: Home page countdown label keeps "1 December" on one line on phones (non-breaking space). Live (`9070ea0`).
 - 2026-12-01, Grok: About page "Our crew" now lists Anoop, Antony and Tithi for Partnerships and Doreen, Rohit, Rakhi and Arya for Media. Live (`1c26f63`), along with Claude's notes, `_config.yml` and preview workflow commits.
