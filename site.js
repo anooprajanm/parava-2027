@@ -198,14 +198,14 @@ const REG = { api: "https://script.google.com/macros/s/AKfycbzkF7lzC7tdQC1whUB23
   // 2027 page, confirmed list: numbered hint cards with line art of the team's city, then locked slots and a "+N more" card.
   // City art lives in assets/cities/<key>.svg (key = the CITIES key); add the key to ART when a new file is added.
   // Cities without art, and teams outside India, get the generic hills-and-disc picture.
-  const ART=["kochi","bangalore","goa","pune","ahmedabad"],artText={},artReq={};
-  const GENERIC='<svg viewBox="0 0 160 100" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="104" cy="30" rx="19" ry="7.5" style="fill:var(--disc)"/><ellipse cx="104" cy="28" rx="11" ry="3.5"/><path d="M38 52Q56 42 78 34" stroke-dasharray="2 6"/><path d="M8 70C34 44 60 46 84 62S136 62 152 56"/><path d="M8 90C40 68 76 70 104 82S140 86 152 80"/></g></svg>';
+  const ART=["kochi","bangalore","goa","pune","ahmedabad","chennai","mumbai","delhi","hyderabad","kolkata","mysore","trivandrum","coimbatore"],artText={},artReq={};
+  const GENERIC='<svg viewBox="0 0 220 100" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="142" cy="26" rx="19" ry="7" style="fill:var(--yellow)"/><path d="M0 72C34 50 70 52 100 64S170 62 220 58"/><path d="M0 90C44 70 100 74 140 84S200 86 220 80"/></g></svg>';
   const LOCK='<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="12" y="21" width="24" height="18" rx="4"/><path d="M17 21v-5a7 7 0 0 1 14 0v5"/><circle cx="24" cy="30" r="2"/></svg>';
   const setArt=(box,key)=>{
+    if(!ART.includes(key))key="generic";   // assets/cities/generic.svg: tea hills and a disc
     if(artText[key]){box.innerHTML=artText[key];return;}
-    box.innerHTML=GENERIC;if(!ART.includes(key))return;
     (artReq[key]=artReq[key]||fetch("assets/cities/"+key+".svg").then(r=>r.ok?r.text():"").then(x=>{if(/^\s*<svg/.test(x))artText[key]=x;}).catch(()=>{}))
-      .then(()=>{if(artText[key])box.innerHTML=artText[key];});};
+      .then(()=>{box.innerHTML=artText[key]||GENERIC;});};
   const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;};
   // seen: places already shown, so a second team from the same place reads "Another team from ..."
   const hintCard=(t,n,seen)=>{

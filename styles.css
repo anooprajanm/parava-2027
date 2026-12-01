@@ -673,10 +673,10 @@ h1,h2{line-height:1}
 .hint-head .tl-count{margin:.6rem 0 0;font-size:.95rem;font-weight:500}
 .hint-grid{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr));gap:1rem}
 .hint{position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:18px}
-.hint-art{aspect-ratio:8/5;display:grid;place-items:center;overflow:hidden;color:var(--head);background:color-mix(in srgb,var(--disc) 14%,var(--surface));border-bottom:1px solid var(--line)}
+.hint-art{position:relative;aspect-ratio:11/5;display:grid;place-items:center;overflow:hidden;color:var(--head);background:color-mix(in srgb,var(--disc) 14%,var(--surface));border-bottom:1px solid var(--line)}
 .hint-art svg{width:100%;height:100%}
 .hint-art.logo{background:#fff}
-.hint-art img{width:100%;height:100%;object-fit:contain;padding:.6rem}
+.hint-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:.5rem}
 .hint-n{position:absolute;top:.6rem;left:.6rem;z-index:1;display:grid;place-items:center;min-width:2rem;height:2rem;padding:0 .45rem;border-radius:999px;background:var(--olive);color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
 .hint-body{padding:.8rem .95rem 1rem;line-height:1.35;overflow-wrap:anywhere}
 .hint-body b{font-family:var(--font-h);font-weight:800;color:var(--head)}
