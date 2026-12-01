@@ -98,7 +98,7 @@ Don't fill these in on the site until Anoop answers.
 
 ## Change log
 Newest first. One line per session: date, who, what changed, and whether it is live.
-- 2026-12-01, Grok: About page "Our crew" now lists Anoop, Antony and Tithi for Partnerships and Doreen, Rohit, Rakhi and Arya for Media. Not live (on `dev`).
+- 2026-12-01, Grok: About page "Our crew" now lists Anoop, Antony and Tithi for Partnerships and Doreen, Rohit, Rakhi and Arya for Media. Live (`1c26f63`), along with Claude's notes, `_config.yml` and preview workflow commits.
 - 2026-12-01, Claude: added the workflow that rebuilds the preview site from `dev` on every push. Not live (it only runs on `dev`).
 - 2026-12-01, Claude: set up this shared notes file, the `dev` branch and `_config.yml`. Not live yet: `main` gets them on the next "Push live".
 - 2026-12-01, Claude: removed the 2026 cities list from the 2027 page and swapped the About page team photo to `assets/2026/p26-3624.jpg`. Live (`c0f94e8`).
