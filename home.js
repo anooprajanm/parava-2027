@@ -144,7 +144,7 @@ document.querySelectorAll(".hero-photo").forEach(p=>{
     const sx=.64*w,sy=.21*h,ex=(.72+.2*p)*w,ey=(.95-.12*p)*h,cx=(sx+ex)/2+.05*w,cy=(.02-.3*p)*h,es=1-.72*p;
     const frames=[];for(let i=0;i<=24;i++){const t=i/24,u=1-t;
       const x=u*u*sx+2*u*t*cx+t*t*ex,y=u*u*sy+2*u*t*cy+t*t*ey,s=1+(es-1)*t;
-      frames.push({transform:`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%) scale(${s.toFixed(3)}) rotate(${(-12+t*10).toFixed(1)}deg)`});}
+      frames.push({transform:`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%) scale(${s.toFixed(3)}) rotate(${(-4+t*8).toFixed(1)}deg)`});}
     frames.push({transform:frames[24].transform,opacity:0});
     const a=d.animate(frames,{duration:900+p*1300,easing:"cubic-bezier(.3,.1,.5,1)",fill:"forwards"});
     a.onfinish=()=>{d.remove();flying=false;};setTimeout(()=>say(m),(900+p*1300)*.9);};
