@@ -224,6 +224,13 @@ main.home{position:relative}
 .home-hero .rc-clock small{margin-top:.2rem;font-size:.72rem;font-weight:700;letter-spacing:.02em}
 .home-hero .reg-count.is-open .rc-clock{display:none}
 
+/* Home hero: live confirmed-team count, shown once the teams fetch returns */
+.home-hero .hero-slots{display:inline-block;margin-top:clamp(.75rem,2vh,1.1rem);max-width:100%;padding:.5rem 1.05rem;border-radius:999px;
+  background:var(--yellow);color:var(--ink);font-weight:800;font-size:clamp(.88rem,2.5vw,.98rem);letter-spacing:-.01em;line-height:1.35;
+  text-decoration:none;text-wrap:balance;box-shadow:0 1px 0 rgba(42,41,41,.08)}
+.home-hero .hero-slots[hidden]{display:none}
+.home-hero .hero-slots:hover{background:#F3DE3A}
+
 /* ---------- easter egg: the pull ---------- */
 .hero-art.pull-on{position:relative;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .hero-art.pull-on img{-webkit-user-drag:none;-webkit-touch-callout:none;pointer-events:none}
