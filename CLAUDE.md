@@ -106,6 +106,7 @@ Don't fill these in on the site until Anoop answers.
 
 ## Change log
 Newest first. One line per session: date, who, what changed, and whether it is live.
+- 2026-12-02, Grok: 2027 page register band now says registrations are now open, and still gives the 15 January 2027 close date. Live.
 - 2026-12-02, Grok: Home hero shows a live line for how many teams have confirmed and how many slots are left, once registration is open, linking to the Register page. Version tag 20261202b. Live.
 - 2026-12-01, Grok: added a Coming from abroad card to the Venue travel section (flights into COK, visas, airport transfers, money and phones, and a short trip suggestion), with links from the Register page and the FAQ. Not live yet (dev).
 - 2026-12-01, Claude: 2027 page shows an India map beside the confirmed list, with a dot per city (number when more than one team), no city names on the map. Version tag 20261201q. Live (`0ec60ec`).
