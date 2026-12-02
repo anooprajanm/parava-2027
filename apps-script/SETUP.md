@@ -27,7 +27,7 @@ Do this once for a **test** sheet (used by the preview site) and once for the **
 | `CLUB_EMAIL` | Inbox that gets a new-registration alert (default: the club account) |
 | `SITE_URL` | Live: `https://paravaultimate.com`. Test: `https://anooprajanm.github.io/parava-preview` |
 | `CONTACTS` | e.g. `Anand (WhatsApp +91 98xxx xxxxx) or Manu (WhatsApp +91 98xxx xxxxx)` - used in emails |
-| `NEXT_ID` | Leave as set (next registration number) |
+| `NEXT_ID` | Leave as set. New team IDs from the form are random (`P27-` plus four characters) and do not use this; `addHosts()` still uses it if the host rows are added. |
 | `HELD_SLOTS` | `4`: slots held for teams based outside India. Set to `0` on the day the held slots are released |
 | `FOLDER_ID` | Leave as set (Drive folder for proofs and logos) |
 

@@ -110,6 +110,21 @@ function publicTeams() {
   return { ok: true, cap: CFG.cap, held: heldSlots(), open: isOpen(), openAt: openAt().toISOString(), teams: list, waitlist: waitlist };
 }
 
+// New IDs from the form: P27- plus 4 unambiguous characters (A-H, J-N except L, P-Z, 2-9).
+// A suffix of only digits is rejected so the ID cannot be read as a queue number.
+// Already issued sequential IDs are never changed. NEXT_ID is not used here.
+const ID_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+function newRegistrationId(taken) {
+  for (let i = 0; i < 80; i++) {
+    let suffix = '';
+    for (let j = 0; j < 4; j++) suffix += ID_CHARS.charAt(Math.floor(Math.random() * ID_CHARS.length));
+    if (/^[2-9]{4}$/.test(suffix)) continue;
+    const id = 'P27-' + suffix;
+    if (taken.indexOf(id) < 0) return id;
+  }
+  return null;
+}
+
 /* ---------- a team submits the form ---------- */
 function doPost(e) {
   const arrived = new Date();                 // queue position is decided here, before any slow work
@@ -140,10 +155,8 @@ function doPost(e) {
     const again = sid && cache.get(sid);   // an earlier attempt of this same submission finished while this one waited
     if (again) return json(JSON.parse(again));
     if (findActive(d.team)) return json({ ok: false, error: 'A team called "' + d.team.trim() + '" has already registered.' });
-    const p = props();
-    const n = Number(p.getProperty('NEXT_ID') || '1');
-    p.setProperty('NEXT_ID', String(n + 1));
-    id = 'P27-' + String(n).padStart(3, '0');
+    id = newRegistrationId(rows().map(r => String(r[C.ID - 1])));
+    if (!id) return json({ ok: false, retry: true, error: 'Lots of teams are registering right now. Please press Register again in a minute.' });
     sheet().appendRow([id, arrived, 'Pending', safe(d.team), safe(d.city), d.based, safe(india ? '' : d.country),
       safe(d.name), safe(d.email), safe(d.whatsapp), amount, safe(d.reference), proof.getUrl(), logo ? logo.getUrl() : '', '', '', '']);
     SpreadsheetApp.flush();
