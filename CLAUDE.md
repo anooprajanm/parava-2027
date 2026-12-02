@@ -60,7 +60,7 @@ The repo is public, so nothing private goes in here: no bank details, phone numb
 | `.github/workflows/preview.yml` | Rebuilds the preview site on every push to `dev` |
 
 ## Conventions
-- **Version tags.** CSS and JS are linked with `?v=YYYYMMDD` plus a letter, e.g. `styles.css?v=20261201m`. When you change any CSS or JS file, bump the tag to a new value in **every** `.html` file, or visitors keep the old cached file. Current tag: `20261202d`.
+- **Version tags.** CSS and JS are linked with `?v=YYYYMMDD` plus a letter, e.g. `styles.css?v=20261201m`. When you change any CSS or JS file, bump the tag to a new value in **every** `.html` file, or visitors keep the old cached file. Current tag: `20261202f`.
 - **Images.** Resize photos before adding them: about 1600 px on the long side, JPEG quality around 80. Never commit camera originals (they are 5-10 MB). Every `<img>` needs a real `alt`.
 - Keep existing line endings (LF) and indentation. No new libraries or external scripts.
 - Phones matter most: check that a change works at about 375 px wide as well as on desktop.
@@ -113,7 +113,7 @@ Don't fill these in on the site until Anoop answers.
 
 ## Change log
 Newest first. One line per session: date, who, what changed, and whether it is live.
-- 2026-12-02, Grok: Home hero slots line now reports how many slots are left for Indian teams, leaving out the slots held for teams based outside India (`held` from the teams API, fallback `REG.held`). Version tag 20261202d. Not live yet (dev).
+- 2026-12-02, Grok: Home hero slots line now reports how many slots are left for Indian teams, leaving out the slots held for teams based outside India (`held` from the teams API, fallback `REG.held`). Version tag 20261202e. Live (0a12d46).
 - 2026-12-02, Grok: Register page intro and the FAQ “How do I register my team?” now say registration is now open, and still give the 15 January 2027 close date. Live (f1451ff).
 - 2026-12-02, Grok: 2027 page register band now says registrations are now open, and still gives the 15 January 2027 close date. Live (d0dc26e).
 - 2026-12-02, Grok: Home hero shows a live line for how many teams have confirmed and how many slots are left, once registration is open, linking to the Register page. Version tag 20261202b. Live (788b7d2).
