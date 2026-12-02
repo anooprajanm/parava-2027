@@ -287,9 +287,9 @@ const REG = { api: "https://script.google.com/macros/s/AKfycbzkF7lzC7tdQC1whUB23
     if(heldEl){const held=typeof state.held==="number"?state.held:REG.held,free=Math.max(0,held-conf.filter(t=>t.country).length);
       heldEl.hidden=!held;heldEl.textContent=`${held} ${held===1?"slot is":"slots are"} reserved for teams based outside India, of which ${free} ${free===1?"remains":"remain"} available. Slots not taken will be released to the waitlist.`;}
     // waitlist: a count only, no team cards
-    const wait=state.teams.filter(t=>t.status==="Waitlist"),waitWrap=lists.querySelector('[data-tl-wrap="Waitlist"]'),waitEl=lists.querySelector("[data-tl-wait]");
-    if(waitWrap)waitWrap.hidden=!wait.length;
-    if(waitEl)waitEl.textContent=wait.length===1?"1 team on the waitlist":wait.length+" teams on the waitlist";
+    const waitN=typeof state.waitlist==="number"?state.waitlist:state.teams.filter(t=>t.status==="Waitlist").length,waitWrap=lists.querySelector('[data-tl-wrap="Waitlist"]'),waitEl=lists.querySelector("[data-tl-wait]");
+    if(waitWrap)waitWrap.hidden=!waitN;
+    if(waitEl)waitEl.textContent=waitN===1?"1 team on the waitlist":waitN+" teams on the waitlist";
   };
   const status=form&&document.querySelector("[data-reg-status]"),fields=form&&form.querySelector("[data-reg-fields]");
   const applyOpen=()=>{
@@ -412,7 +412,7 @@ const REG = { api: "https://script.google.com/macros/s/AKfycbzkF7lzC7tdQC1whUB23
       if(!j.ok){track("reg-error",{reason:why(j.error||"")});return fail(j.error||"Something went wrong. Please try again.");}
       finished=true;track("reg-success",{based:payload.based});
       form.hidden=true;done.hidden=false;
-      done.querySelector("[data-done-text]").textContent=`${payload.team} is number ${j.position} in the verification queue. Your registration ID is ${j.id}. We’ve emailed the details to ${payload.email}, and we’ll email again once your payment is verified.`;
+      done.querySelector("[data-done-text]").textContent=`${payload.team}’s registration has been received. Your registration ID is ${j.id}. We’ve emailed the details to ${payload.email}, and we’ll email again once your payment is verified.`;
       done.focus();load();
     }catch(x){track("reg-error",{reason:x&&x.message&&/too large/.test(x.message)?"file too large":"server unreachable"});fail(x&&x.message&&/too large/.test(x.message)?x.message:"We couldn’t reach the registration server. Check your connection and try again. If it keeps failing, message Anand or Manu on WhatsApp.");}
   });
