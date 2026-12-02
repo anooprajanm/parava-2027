@@ -60,7 +60,7 @@ The repo is public, so nothing private goes in here: no bank details, phone numb
 | `.github/workflows/preview.yml` | Rebuilds the preview site on every push to `dev` |
 
 ## Conventions
-- **Version tags.** CSS and JS are linked with `?v=YYYYMMDD` plus a letter, e.g. `styles.css?v=20261201m`. When you change any CSS or JS file, bump the tag to a new value in **every** `.html` file, or visitors keep the old cached file. Current tag: `20261202i`.
+- **Version tags.** CSS and JS are linked with `?v=YYYYMMDD` plus a letter, e.g. `styles.css?v=20261201m`. When you change any CSS or JS file, bump the tag to a new value in **every** `.html` file, or visitors keep the old cached file. Current tag: `20261202j`.
 - **Images.** Resize photos before adding them: about 1600 px on the long side, JPEG quality around 80. Never commit camera originals (they are 5-10 MB). Every `<img>` needs a real `alt`.
 - Keep existing line endings (LF) and indentation. No new libraries or external scripts.
 - Phones matter most: check that a change works at about 375 px wide as well as on desktop.
