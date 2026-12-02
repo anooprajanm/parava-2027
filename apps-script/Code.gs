@@ -4,7 +4,7 @@
  * Setup steps: apps-script/SETUP.md
  *
  *  POST  (web app)      a team submits the form on the site -> row in the sheet, files in Drive, emails
- *  GET   ?action=teams  public list for the site: Pending / Confirmed / Waitlist teams, name + city + logo only
+ *  GET   ?action=teams  public list for the site: Pending / Confirmed teams, name + city + logo only, plus a waitlist count
  *  onStatusEdit         Anand or Manu change Status -> the contact person is emailed
  *
  * Queue order is the server time a submission arrived ("Submitted" column), not the row order.
@@ -93,7 +93,7 @@ function doGet(e) {
 }
 
 function publicTeams() {
-  const list = rows()
+  const all = rows()
     .filter(r => PUBLIC.indexOf(r[C.Status - 1]) > -1)
     .map(r => ({
       status: r[C.Status - 1],
@@ -104,9 +104,10 @@ function publicTeams() {
       host: isHost(r),
       t: new Date(r[C['Submitted (IST)'] - 1]).getTime(),
     }))
-    .sort((a, b) => a.t - b.t)
-    .map(x => { delete x.t; return x; });
-  return { ok: true, cap: CFG.cap, held: heldSlots(), open: isOpen(), openAt: openAt().toISOString(), teams: list };
+    .sort((a, b) => a.t - b.t);
+  const waitlist = all.filter(x => x.status === 'Waitlist').length;
+  const list = all.filter(x => x.status !== 'Waitlist').map(x => { delete x.t; return x; });
+  return { ok: true, cap: CFG.cap, held: heldSlots(), open: isOpen(), openAt: openAt().toISOString(), teams: list, waitlist: waitlist };
 }
 
 /* ---------- a team submits the form ---------- */
@@ -161,7 +162,6 @@ function doPost(e) {
     'Hi ' + d.name.trim() + ',\n\n' +
     'We have received ' + d.team.trim() + "'s registration for Parava 2027.\n\n" +
     'Registration ID: ' + id + '\n' +
-    'Queue position: ' + position + '\n' +
     'Registration payment: ' + amount + ' (reference ' + d.reference.trim() + ')\n\n' +
     'Your team now shows under "Awaiting verification" at ' + site + '/tournament.html#teams. ' +
     'Our team will check your payment and confirm your slot by email.\n\n' +

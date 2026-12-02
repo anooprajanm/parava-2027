@@ -58,6 +58,7 @@ payment proofs stay private; only logo files are set to "anyone with the link" b
    - **Withdrawn** - the team pulled out (no email is sent).
 4. The contact person gets an email automatically for Confirmed, Waitlist and Rejected, and the site updates within a minute.
    **Last email sent** records it, so changing the same status again doesn't re-send.
+   The public GET `?action=teams` list is only Pending and Confirmed teams; waitlisted teams are not included. A `waitlist` field is the count of Waitlist rows.
 5. Add confirmed captains to the captains' WhatsApp group.
 
 ### How the 24 slots work
