@@ -170,8 +170,8 @@ const REG = { api: "https://script.google.com/macros/s/AKfycbzkF7lzC7tdQC1whUB23
     const foreign=conf.filter(t=>t.country&&t.country!=="India").length;
     const indianLeft=Math.max(0,cap-(n-foreign)-Math.max(held,foreign)),totalLeft=Math.max(0,cap-n);
     const forIndia=held>0,left=forIndia?indianLeft:totalLeft;
-    el.textContent=totalLeft===0?`All ${cap} slots are filled. Join the waitlist.`
-      :forIndia&&left===0?"All slots for Indian teams are filled. Join the waitlist."
+    el.textContent=totalLeft===0?"Registration is still open. We will email you if a slot opens."
+      :forIndia&&left===0?"Registration is still open. We will email you if a slot opens."
       :n===0?(forIndia?`${left} ${left===1?"slot":"slots"} for Indian teams, registration is open.`:`${cap} slots, registration is open.`)
       :`${n} ${n===1?"team has":"teams have"} already confirmed. Only ${left} ${left===1?"slot":"slots"} left${forIndia?" for Indian teams":""}.`;
     el.hidden=false;
