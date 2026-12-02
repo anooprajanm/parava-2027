@@ -112,6 +112,7 @@ Don't fill these in on the site until Anoop answers.
 
 ## Change log
 Newest first. One line per session: date, who, what changed, and whether it is live.
+- 2026-12-02, Grok: Register page intro and the FAQ “How do I register my team?” now say registration is now open, and still give the 15 January 2027 close date. Not live yet (dev).
 - 2026-12-02, Grok: 2027 page register band now says registrations are now open, and still gives the 15 January 2027 close date. Not live yet (dev).
 - 2026-12-02, Grok: Home hero shows a live line for how many teams have confirmed and how many slots are left, once registration is open, linking to the Register page. Version tag 20261202b. Live (788b7d2).
 - 2026-12-01, Grok: 2027 page confirmed list is now numbered hint cards: hosts named with logos, other teams as "A team from <City> is in" with a landmark line drawing of the city (`assets/cities/`: Kochi, Bangalore, Goa, Pune, Ahmedabad, Chennai, Mumbai, Delhi, Hyderabad, Kolkata, Mysuru, Thiruvananthapuram, Coimbatore, plus a tea-hills generic), then 4 locked cards and a "+N more" card; heading "24 slots. N confirmed. X to go." and a short intro; map moved below the cards; host logos no longer clipped. Version tag 20261201s. Not live yet (dev).
