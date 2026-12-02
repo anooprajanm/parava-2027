@@ -149,6 +149,27 @@ const REG = { api: "https://script.google.com/macros/s/AKfycbzkF7lzC7tdQC1whUB23
     box.hidden=false;};
   step();timer=setInterval(step,1000);
 })();
+// Home hero: how many teams have confirmed and how many slots are left, once registration is open
+(function(){
+  const el=document.querySelector("[data-hero-slots]");if(!el)return;
+  let api=REG.api;
+  try{if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){const q=new URLSearchParams(location.search).get("api");if(q)sessionStorage.setItem("regApi",q);api=sessionStorage.getItem("regApi")||api;}}catch(e){}
+  if(!api)return;
+  fetch(api+(api.includes("?")?"&":"?")+"action=teams",{cache:"no-store"}).then(r=>r.json()).then(j=>{
+    if(!j||!j.ok)return;
+    const skew=typeof j.now==="number"?j.now-Date.now():0;
+    const openAt=j.openAt?new Date(j.openAt):REG.openAt;
+    const timeOpen=Date.now()+skew>=openAt.getTime();
+    const open=typeof j.open==="boolean"?j.open&&timeOpen:timeOpen;
+    if(!open)return;
+    const conf=(Array.isArray(j.teams)?j.teams:[]).filter(t=>t.status==="Confirmed").length;
+    const cap=j.cap||REG.cap,left=Math.max(0,cap-conf);
+    el.textContent=left===0?`All ${cap} slots are filled. Join the waitlist.`
+      :conf===0?`${cap} slots, registration is open.`
+      :`${conf} ${conf===1?"team has":"teams have"} already confirmed. Only ${left} ${left===1?"slot":"slots"} left.`;
+    el.hidden=false;
+  }).catch(()=>{});
+})();
 (function(){
   const lists=document.getElementById("team-lists"),form=document.querySelector(".reg-form"),labels=document.querySelectorAll("[data-reg-label]");
   if(!lists&&!form&&!labels.length)return;
