@@ -149,7 +149,9 @@ const REG = { api: "https://script.google.com/macros/s/AKfycbzkF7lzC7tdQC1whUB23
     box.hidden=false;};
   step();timer=setInterval(step,1000);
 })();
-// Home hero: how many teams have confirmed and how many slots are left, once registration is open
+// Home hero: how many teams have confirmed and how many slots are left for Indian teams,
+// once registration is open. held (from the teams API, else REG.held) is the number of slots
+// reserved for teams based outside India; 0 once those slots have been released.
 (function(){
   const el=document.querySelector("[data-hero-slots]");if(!el)return;
   let api=REG.api;
@@ -162,11 +164,16 @@ const REG = { api: "https://script.google.com/macros/s/AKfycbzkF7lzC7tdQC1whUB23
     const timeOpen=Date.now()+skew>=openAt.getTime();
     const open=typeof j.open==="boolean"?j.open&&timeOpen:timeOpen;
     if(!open)return;
-    const conf=(Array.isArray(j.teams)?j.teams:[]).filter(t=>t.status==="Confirmed").length;
-    const cap=j.cap||REG.cap,left=Math.max(0,cap-conf);
-    el.textContent=left===0?`All ${cap} slots are filled. Join the waitlist.`
-      :conf===0?`${cap} slots, registration is open.`
-      :`${conf} ${conf===1?"team has":"teams have"} already confirmed. Only ${left} ${left===1?"slot":"slots"} left.`;
+    const conf=(Array.isArray(j.teams)?j.teams:[]).filter(t=>t.status==="Confirmed");
+    const n=conf.length,cap=j.cap||REG.cap;
+    const held=typeof j.held==="number"?j.held:REG.held;
+    const foreign=conf.filter(t=>t.country&&t.country!=="India").length;
+    const indianLeft=Math.max(0,cap-(n-foreign)-Math.max(held,foreign)),totalLeft=Math.max(0,cap-n);
+    const forIndia=held>0,left=forIndia?indianLeft:totalLeft;
+    el.textContent=totalLeft===0?`All ${cap} slots are filled. Join the waitlist.`
+      :forIndia&&left===0?"All slots for Indian teams are filled. Join the waitlist."
+      :n===0?(forIndia?`${left} ${left===1?"slot":"slots"} for Indian teams, registration is open.`:`${cap} slots, registration is open.`)
+      :`${n} ${n===1?"team has":"teams have"} already confirmed. Only ${left} ${left===1?"slot":"slots"} left${forIndia?" for Indian teams":""}.`;
     el.hidden=false;
   }).catch(()=>{});
 })();
