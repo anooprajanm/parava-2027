@@ -273,7 +273,7 @@ const REG = { api: "https://script.google.com/macros/s/AKfycbzkF7lzC7tdQC1whUB23
     if(!lists||!state||!Array.isArray(state.teams))return;
     ["Pending","Waitlist"].forEach(s=>{
       const items=state.teams.filter(t=>t.status===s);
-      lists.querySelector(`[data-tl="${s}"]`).replaceChildren(...items.map(card));
+      const list=lists.querySelector(`[data-tl="${s}"]`);if(list)list.replaceChildren(...items.map(card));
       const wrap=lists.querySelector(`[data-tl-wrap="${s}"]`);if(wrap)wrap.hidden=!items.length;
     });
     const conf=state.teams.filter(t=>t.status==="Confirmed"),cap=state.cap||REG.cap;
@@ -286,6 +286,10 @@ const REG = { api: "https://script.google.com/macros/s/AKfycbzkF7lzC7tdQC1whUB23
     const heldEl=lists.querySelector("[data-tl-held]");
     if(heldEl){const held=typeof state.held==="number"?state.held:REG.held,free=Math.max(0,held-conf.filter(t=>t.country).length);
       heldEl.hidden=!held;heldEl.textContent=`${held} ${held===1?"slot is":"slots are"} reserved for teams based outside India, of which ${free} ${free===1?"remains":"remain"} available. Slots not taken will be released to the waitlist.`;}
+    // waitlist: a count only, no team cards
+    const wait=state.teams.filter(t=>t.status==="Waitlist"),waitWrap=lists.querySelector('[data-tl-wrap="Waitlist"]'),waitEl=lists.querySelector("[data-tl-wait]");
+    if(waitWrap)waitWrap.hidden=!wait.length;
+    if(waitEl)waitEl.textContent=wait.length===1?"1 team on the waitlist":wait.length+" teams on the waitlist";
   };
   const status=form&&document.querySelector("[data-reg-status]"),fields=form&&form.querySelector("[data-reg-fields]");
   const applyOpen=()=>{
