@@ -236,8 +236,7 @@ function statusMail(v, status) {
   } else if (status === 'Waitlist') {
     subject = 'Parava 2027: ' + team + ' is on the waitlist (' + id + ')';
     body = 'Hi ' + name + ',\n\nAll the open team slots are taken, so ' + team + ' is on the waitlist. We have verified your payment of ' + v[C['Amount due'] - 1] + '. ' +
-      'If a slot opens, or the slots held for teams from outside India are released, teams move up in the order they registered and we will email you. If no slot opens, your payment is refunded in full.\n\n' +
-      'See the waitlist at ' + site + '/tournament.html#teams.';
+      'If a slot opens, or the slots held for teams from outside India are released, we will email you. If no slot opens, your payment is refunded in full.';
   } else {
     const reason = v[C['Notes (reason if rejected)'] - 1];
     subject = 'Parava 2027: we could not verify ' + team + "'s registration (" + id + ')';

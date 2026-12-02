@@ -60,7 +60,7 @@ The repo is public, so nothing private goes in here: no bank details, phone numb
 | `.github/workflows/preview.yml` | Rebuilds the preview site on every push to `dev` |
 
 ## Conventions
-- **Version tags.** CSS and JS are linked with `?v=YYYYMMDD` plus a letter, e.g. `styles.css?v=20261201m`. When you change any CSS or JS file, bump the tag to a new value in **every** `.html` file, or visitors keep the old cached file. Current tag: `20261202e`.
+- **Version tags.** CSS and JS are linked with `?v=YYYYMMDD` plus a letter, e.g. `styles.css?v=20261201m`. When you change any CSS or JS file, bump the tag to a new value in **every** `.html` file, or visitors keep the old cached file. Current tag: `20261202f`.
 - **Images.** Resize photos before adding them: about 1600 px on the long side, JPEG quality around 80. Never commit camera originals (they are 5-10 MB). Every `<img>` needs a real `alt`.
 - Keep existing line endings (LF) and indentation. No new libraries or external scripts.
 - Phones matter most: check that a change works at about 375 px wide as well as on desktop.
@@ -77,6 +77,9 @@ The repo is public, so nothing private goes in here: no bank details, phone numb
 ## Analytics and search
 - Umami (free tier) is loaded from `site.js` (`UMAMI` constant). It tracks the registration funnel.
 - Google Search Console is verified by a meta tag in `index.html`, and the sitemap is submitted. Keep that tag in place.
+
+## Waitlist on the 2027 page
+The waitlist is a count only ("N teams on the waitlist"), hidden when there are none. It does not list teams or cities.
 
 ## Team names hidden until Anoop says so
 - The public team list shows every team except the two hosts as "Team from <city>". `REG.reveal` in `site.js` turns names and logos back on. Don't set it to `true` without Anoop's go-ahead.
@@ -107,6 +110,7 @@ Don't fill these in on the site until Anoop answers.
 
 ## Change log
 Newest first. One line per session: date, who, what changed, and whether it is live.
+- 2026-12-02, Grok: 2027 page waitlist is now a count only ("N teams on the waitlist"), with no team or city list; the Waitlist status email no longer mentions queue order or a public waitlist. Version tag 20261202f. The email change is in the repo only until Anoop's team pastes Code.gs and Saves in the live Apps Script. Live.
 - 2026-12-02, Grok: Home hero slots line now reports how many slots are left for Indian teams, leaving out the slots held for teams based outside India (`held` from the teams API, fallback `REG.held`). Version tag 20261202e. Live.
 - 2026-12-02, Grok: Register page intro and the FAQ “How do I register my team?” now say registration is now open, and still give the 15 January 2027 close date. Live.
 - 2026-12-02, Grok: 2027 page register band now says registrations are now open, and still gives the 15 January 2027 close date. Live.
