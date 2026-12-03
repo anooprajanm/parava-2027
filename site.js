@@ -143,11 +143,16 @@ const REG = { api: "https://script.google.com/macros/s/AKfycbzkF7lzC7tdQC1whUB23
   const parts={d:box.querySelector('[data-rc="d"]'),h:box.querySelector('[data-rc="h"]'),m:box.querySelector('[data-rc="m"]'),s:box.querySelector('[data-rc="s"]')};
   let timer=0;
   const step=()=>{let ms=REG.openAt-Date.now();
-    if(ms<=0){box.classList.add("is-open");box.querySelector(".rc-label").textContent="Registration is open until 15\u00a0January 2027 at 7\u00a0PM\u00a0IST";clearInterval(timer);return;}
+    if(ms<=0){
+      box.classList.add("is-open");
+      const label=box.querySelector(".rc-label");
+      if(label&&!(label.textContent||"").includes("We will email you if a slot opens."))
+        label.textContent="Registration is open until 15\u00a0January 2027 at 7\u00a0PM\u00a0IST";
+      clearInterval(timer);return;}
     const d=Math.floor(ms/864e5);ms-=d*864e5;const h=Math.floor(ms/36e5);ms-=h*36e5;const m=Math.floor(ms/6e4);ms-=m*6e4;const sec=Math.floor(ms/1e3);
     parts.d.textContent=d;parts.h.textContent=String(h).padStart(2,"0");parts.m.textContent=String(m).padStart(2,"0");parts.s.textContent=String(sec).padStart(2,"0");
     box.hidden=false;};
-  step();timer=setInterval(step,1000);
+  step();if(!box.classList.contains("is-open"))timer=setInterval(step,1000);
 })();
 // Home hero: how many teams have confirmed and how many slots are left for Indian teams,
 // once registration is open. held (from the teams API, else REG.held) is the number of slots
@@ -170,9 +175,17 @@ const REG = { api: "https://script.google.com/macros/s/AKfycbzkF7lzC7tdQC1whUB23
     const foreign=conf.filter(t=>t.country&&t.country!=="India").length;
     const indianLeft=Math.max(0,cap-(n-foreign)-Math.max(held,foreign)),totalLeft=Math.max(0,cap-n);
     const forIndia=held>0,left=forIndia?indianLeft:totalLeft;
-    el.textContent=totalLeft===0?"Registration is still open. We will email you if a slot opens."
-      :forIndia&&left===0?"Registration is still open. We will email you if a slot opens."
-      :n===0?(forIndia?`${left} ${left===1?"slot":"slots"} for Indian teams, registration is open.`:`${cap} slots, registration is open.`)
+    const full=totalLeft===0||(forIndia&&left===0);
+    if(full){
+      const label=document.querySelector("[data-regcount] .rc-label");
+      if(label){
+        const base=(label.textContent||"").trim(),extra="We will email you if a slot opens.";
+        if(base&&/is open until/i.test(base)&&base.indexOf(extra)<0)label.textContent=base+". "+extra;
+      }
+      el.textContent="";el.hidden=true;
+      return;
+    }
+    el.textContent=n===0?(forIndia?`${left} ${left===1?"slot":"slots"} for Indian teams, registration is open.`:`${cap} slots, registration is open.`)
       :`${n} ${n===1?"team has":"teams have"} already confirmed. Only ${left} ${left===1?"slot":"slots"} left${forIndia?" for Indian teams":""}.`;
     el.hidden=false;
   }).catch(()=>{});
