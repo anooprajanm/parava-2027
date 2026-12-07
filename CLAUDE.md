@@ -60,7 +60,7 @@ The repo is public, so nothing private goes in here: no bank details, phone numb
 | `.github/workflows/preview.yml` | Rebuilds the preview site on every push to `dev` |
 
 ## Conventions
-- **Version tags.** CSS and JS are linked with `?v=YYYYMMDD` plus a letter, e.g. `styles.css?v=20261201m`. When you change any CSS or JS file, bump the tag to a new value in **every** `.html` file, or visitors keep the old cached file. Current tag: `20261207a`.
+- **Version tags.** CSS and JS are linked with `?v=YYYYMMDD` plus a letter, e.g. `styles.css?v=20261201m`. When you change any CSS or JS file, bump the tag to a new value in **every** `.html` file, or visitors keep the old cached file. Current tag: `20261207b`.
 - **Images.** Resize photos before adding them: about 1600 px on the long side, JPEG quality around 80. Never commit camera originals (they are 5-10 MB). Every `<img>` needs a real `alt`.
 - Keep existing line endings (LF) and indentation. No new libraries or external scripts.
 - Phones matter most: check that a change works at about 375 px wide as well as on desktop.
@@ -116,6 +116,7 @@ Don't fill these in on the site until Anoop answers.
 
 ## Change log
 Newest first. One line per session: date, who, what changed, and whether it is live.
+- 2026-12-07, Grok: temporary: the Register page WhatsApp button and the Apps Script CONTACTS default now show Anoop in place of Anand, until 20 December 2026. Revert to "Anand, +91 88264 20897" / wa.me/918826420897 (and Anand in the CONTACTS default). Live emails still use the existing CONTACTS script property until it is updated in Google; do not rerun setup(). Version tag 20261207b. Not live yet (dev).
 - 2026-12-07, Grok: temporarily replaced Anand’s WhatsApp number with Anoop’s until 20 December 2026, on the Register page button and in the Apps Script CONTACTS default. Old number to revert: +91 88264 20897 (wa.me/918826420897). Live emails still use the existing CONTACTS script property until it is updated in Google; do not rerun setup(). Version tag 20261207a. Not live yet (dev).
 - 2026-12-03, Grok: when no slots are left, the home hero puts "We will email you if a slot opens." on the registration deadline line and hides the yellow pill, so the message is not repeated. Version tag 20261203b. Live (260d1c7).
 - 2026-12-02, Grok: when no slots are left, the home hero now says "Registration is still open. We will email you if a slot opens." instead of asking teams to join the waitlist. Version tag 20261202i. Live (7d0cd35).
