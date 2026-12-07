@@ -110,6 +110,7 @@ Don't fill these in on the site until Anoop answers.
 
 ## Change log
 Newest first. One line per session: date, who, what changed, and whether it is live.
+- 2026-12-07, Grok: temporary: the Register page line above the WhatsApp buttons now says "Message Anoop or Manu on WhatsApp." until 20 December 2026. Revert to "Message Anand or Manu on WhatsApp." Version tag 20261207d. Live.
 - 2026-12-07, Grok: temporary: the Register page WhatsApp button and the Apps Script CONTACTS default now show Anoop in place of Anand, until 20 December 2026. Revert to "Anand, +91 88264 20897" / wa.me/918826420897 (and Anand in the CONTACTS default). Live emails still use the existing CONTACTS script property until it is updated in Google; do not rerun setup(). Version tag 20261207d. Live.
 - 2026-12-07, Grok: temporarily replaced Anand’s WhatsApp number with Anoop’s until 20 December 2026, on the Register page button and in the Apps Script CONTACTS default. Old number to revert: +91 88264 20897 (wa.me/918826420897). Live emails still use the existing CONTACTS script property until it is updated in Google; do not rerun setup(). Version tag 20261207d. Live.
 - 2026-12-03, Grok: when no slots are left, the home hero puts "We will email you if a slot opens." on the registration deadline line and hides the yellow pill, so the message is not repeated. Version tag 20261203b. Live (260d1c7).
