@@ -17,20 +17,34 @@
 
   function point(el){
     const r=el.getBoundingClientRect(),m=main.getBoundingClientRect(),side=el.dataset.throw;
-    const x=side==="top"?r.left+r.width/2-m.left:side==="left"?r.left-m.left-28:r.right-m.left+28, y=side==="top"?r.top-m.top-18:r.top+r.height/2-m.top;
+    const x=side==="art"?r.left+r.width*.776-m.left:side==="top"?r.left+r.width/2-m.left:side==="left"?r.left-m.left-28:r.right-m.left+28, y=side==="art"?r.top+r.height*.074-m.top:side==="top"?r.top-m.top-18:r.top+r.height/2-m.top;
     return[x,y];
   }
+  function discBottom(){const f=main.querySelector(".home-numbers .growth-discs-wrap"),m=main.getBoundingClientRect();return f?f.getBoundingClientRect().bottom-m.top:0;}
   function build(){
     const W=main.clientWidth,H=main.scrollHeight,narrow=W<760;
     main.classList.toggle("throw-narrow",narrow);
     svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.style.height=H+"px";
-    mask.setAttribute("width",W);mask.setAttribute("height",H);
+    mask.setAttribute("x",-W*.1);mask.setAttribute("y",-H*.1);mask.setAttribute("width",W*1.2);mask.setAttribute("height",H*1.2);
     // it swings between anchors like a hyzer; on phones it keeps to the screen and swings a little less
     const edge=narrow?14:24;
     const P=anchors.map(a=>{const[x,y]=point(a);return[Math.min(Math.max(x,edge),W-edge),y];});
     let d=`M${P[0][0]},${P[0][1]}`;
     for(let i=0;i<P.length-1;i++){
       const[x0,y0]=P[i],[x1,y1]=P[i+1],dy=y1-y0,sw=W*(narrow?.16:.2)*(i%2?-1:1);
+      // into the thrower illustration: the line keeps to the empty band above the heading, then drops onto the frisbee
+      if(anchors[i+1].dataset.throw==="art"){
+        if(narrow){const xr=W-edge-14,g=Math.max(14,(y1-y0)*.08);
+          d+=` L${x0},${y0+g} C${x0+(xr-x0)*.3},${y0+g} ${xr},${y0+g*.2} ${xr},${y0+g*1.6} L${xr-10},${y1-g*2.2} C${xr},${y1-g*.6} ${x1+(xr-x1)*.6},${y1-g*.5} ${x1},${y1}`;}
+        else d+=` C${x0+(x1-x0)*.55},${y0+dy*.62} ${x1-(x1-x0)*.42},${y1-dy*.02} ${x1},${y1}`;
+        continue;}
+      // out of the frisbee and down towards the 2027 disc, landing in the gap between the 25 and 24 discs
+      if(anchors[i].dataset.throw==="art"){d+=` C${x0+(x1-x0)*.12},${y0+dy*.55} ${x1},${y0+dy*.62} ${x1},${y1}`;continue;}
+      // leaving the 2027 disc: out to the right and down past the labels under the discs, then on to the next heading
+      if(anchors[i].dataset.throw==="top"&&anchors[i-1]&&anchors[i-1].dataset.throw==="art"){
+        const xr=W-edge,yb=discBottom()+ (narrow?26:30);
+        d+=` C${x0+(xr-x0)*.3},${y0} ${xr},${y0+(yb-y0)*.12} ${xr},${yb} C${xr},${yb+(y1-yb)*.45} ${x1+sw*.6},${y1-dy*.4} ${x1},${y1}`;
+        continue;}
       d+=` C${x0+sw},${y0+dy*.35} ${x1+sw*.6},${y1-dy*.4} ${x1},${y1}`;
     }
     line.setAttribute("d",d);reveal.setAttribute("d",d);
@@ -117,7 +131,7 @@ document.querySelectorAll(".hero-photo").forEach(p=>{
 // Easter egg: the pull. Hold the thrower illustration (or the spacebar near the top of the page),
 // let go when the meter is high, and the disc flies off into the hills. A quick spacebar tap still scrolls.
 (()=>{
-  const art=document.querySelector(".home-hero .hero-art");
+  const art=document.querySelector(".hero-art");
   if(!art)return;
   const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
   art.classList.add("pull-on");
