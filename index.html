@@ -20,8 +20,8 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" as="image" href="assets/logo-2027.svg" fetchpriority="high">
 <link rel="preload" href="assets/fonts/satoshi-black.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261207e">
-<link rel="stylesheet" href="home.css?v=20261207e">
+<link rel="stylesheet" href="styles.css?v=20261212a">
+<link rel="stylesheet" href="home.css?v=20261212a">
 <style>
 /* ---------- intro: Munnar footage, the logo comes into focus out of the mist, then the date and venue;
    the footage then dips to the hero's sage and the hero builds in piece by piece (home.css + inline script below) ---------- */
@@ -75,7 +75,8 @@
   </div>
 </nav>
 <main id="main" class="home">
-<header class="hero home-hero">
+<header class="hero home-hero has-drone">
+  <div class="drone-bg" aria-hidden="true"><img src="assets/drone/parava-drone-highlight-loop-poster.jpg" alt="" width="1600" height="900" decoding="async"><video data-drone data-drone-hero muted loop playsinline preload="none" tabindex="-1" data-src="assets/drone/parava-drone-highlight-loop-720p.mp4"></video></div>
   <div class="wrap">
     <div class="hero-copy">
       <div class="logo"><img src="assets/logo-2027.svg" alt="Parava logo"></div>
@@ -95,6 +96,7 @@
     </div>
     <div class="hero-art"><img src="assets/art/thrower-sage.jpg" width="1062" height="1060" fetchpriority="high" alt="Illustration: a player throws a disc over the tea hills"></div>
   </div>
+  <button class="vid-toggle drone-toggle" type="button" aria-label="Pause the background video" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="i-pause" x="7" y="5" width="3.5" height="14" rx="1"/><rect class="i-pause" x="13.5" y="5" width="3.5" height="14" rx="1"/><path class="i-play" d="M8 5.5v13l11-6.5z"/></svg></button>
 </header>
 <section class="film-band" aria-label="Munnar">
   <div class="hero-photo film"><video class="film-video" muted loop playsinline preload="none" poster="assets/video/munnar-poster.jpg" data-src-wide="assets/video/munnar-1600.mp4" data-src-narrow="assets/video/munnar-960.mp4" aria-label="Video: mist, meadows, players and blossoms at High Range Club, Munnar"></video><div class="wx-layer sunny" aria-hidden="true"><i class="warm"></i><i class="glow"></i><i class="sweep"></i></div><div class="wx-layer misty" aria-hidden="true"><i class="haze"></i><i class="bank"></i><i class="bank"></i></div><div class="wx-layer rainy" aria-hidden="true"><i class="cool"></i><i class="sheet"></i><i class="sheet"></i><i class="drop"></i><i class="drop"></i><i class="drop"></i></div></div>
@@ -171,8 +173,8 @@
     <p class="legal">© 2026 KoCatchis. <a href="mailto:paravaultimate@gmail.com">paravaultimate@gmail.com</a> · <a href="privacy.html">Privacy</a></p>
   </div>
 </footer>
-<script src="site.js?v=20261207e"></script>
-<script src="home.js?v=20261207e"></script>
+<script src="site.js?v=20261212a"></script>
+<script src="home.js?v=20261212a"></script>
 <script>
 // Intro: once per visit (session). Footage plays, the logo comes into focus, then the date and venue (CSS, .run).
 // At 6 s the footage dips to sage and the hero builds in (html.hero-in). Tap or any key skips; reduced motion never shows it.

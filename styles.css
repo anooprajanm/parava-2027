@@ -807,3 +807,13 @@ h1,h2{line-height:1}
 .leaf-note p{margin:0 0 .75rem;font-size:.95rem;line-height:1.5}
 .leaf-note b{display:block;font-size:1.05rem;margin-bottom:.2rem}
 .leaf-close{font:inherit;font-weight:700;font-size:.85rem;padding:.35rem .9rem;border-radius:999px;border:1.5px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+
+/* ---------- Drone footage clips (rows, strip and the register band). Posters show until a clip scrolls into view; one plays at a time (site.js) ---------- */
+.photo-row.clips figure.clip{position:relative;aspect-ratio:16/9;background:#2A2929}
+.photo-row.clips video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#2A2929}
+.reg.reg-band.reg-video{background:#1F3A2E;color:#F4F8F5;isolation:isolate;min-height:clamp(300px,34vw,400px)}
+.reg-video > video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;display:block}
+.reg-video::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(18,40,31,.82) 0%,rgba(18,40,31,.6) 55%,rgba(18,40,31,.3) 100%)}
+.reg-video p,.reg-video b{color:#FFFDF0}
+.reg-video p{text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.reg-video .btn-disc{position:relative}

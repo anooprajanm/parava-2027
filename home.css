@@ -251,3 +251,16 @@ main.home{position:relative}
 .pull-note small{font-size:.8rem;font-weight:600;color:#55584F}
 @media (prefers-reduced-motion:reduce){.pull-meter,.pull-note{transition:none}}
 @media (max-width:600px){.pull-note{top:auto;bottom:1rem;transform:translateY(6px)}}
+
+/* ---------- Drone loop behind the home hero. Wide screens only; small screens and reduced motion keep the still poster (site.js) ---------- */
+.home-hero.has-drone{position:relative;isolation:isolate;background:#2E4A3C}
+.drone-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#2E4A3C}
+.drone-bg img,.drone-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.drone-bg video{opacity:0;transition:opacity 1s var(--ease)}
+.drone-bg.is-playing video{opacity:1}
+.drone-bg::after{content:"";position:absolute;inset:0;background:rgba(10,24,18,.3)}
+.home-hero.has-drone h1,.home-hero.has-drone .where,.home-hero.has-drone .hero-lede,.home-hero.has-drone .rc-label,.home-hero.has-drone .countdown-line,.home-hero.has-drone .countdown-line b{color:var(--cream);text-shadow:0 1px 16px rgba(0,0,0,.4)}
+.home-hero.has-drone .btn-line{border-color:var(--cream);color:var(--cream)}
+.home-hero.has-drone .btn-line:hover{background:rgba(255,253,240,.18)}
+.home-hero.has-drone .hero-art{box-shadow:0 22px 50px -20px rgba(0,0,0,.5)}
+.drone-toggle{top:auto;bottom:1rem;right:max(1.25rem,calc((100vw - 1160px) / 2))}

@@ -53,14 +53,14 @@ The repo is public, so nothing private goes in here: no bank details, phone numb
 | `about.html`, `tournament.html` (the "2027" page), `register.html`, `venue.html`, `families.html`, `gallery.html`, `hall-of-fame.html`, `volunteer.html`, `partners.html`, `faq.html`, `contact.html`, `privacy.html`, `404.html` | The other pages. Each page repeats the same nav and footer, so a nav or footer change means editing every page |
 | `styles.css` | Shared styles for all pages |
 | `site.js` | Shared script: nav, analytics, registration form, live team list, tea-leaf easter egg |
-| `assets/` | Images, fonts, video. Photos from 2026 are in `assets/2026/`, team logos in `assets/teams/`, city line art in `assets/cities/` |
+| `assets/` | Images, fonts, video. Photos from 2026 are in `assets/2026/`, team logos in `assets/teams/`, city line art in `assets/cities/`, drone footage in `assets/drone/` (720p MP4 plus a poster JPG per clip; no 1080p or WebM) |
 | `apps-script/Code.gs`, `apps-script/SETUP.md` | The Google Apps Script behind registration. Editing these files does nothing by itself: the script runs from the Google Sheet, and only Anoop's team can redeploy it |
 | `sitemap.xml`, `robots.txt` | For search engines. Add a page to the sitemap if you add a page |
 | `_config.yml` | Keeps this notes file off the public site. Leave it in place |
 | `.github/workflows/preview.yml` | Rebuilds the preview site on every push to `dev` |
 
 ## Conventions
-- **Version tags.** CSS and JS are linked with `?v=YYYYMMDD` plus a letter, e.g. `styles.css?v=20261201m`. When you change any CSS or JS file, bump the tag to a new value in **every** `.html` file, or visitors keep the old cached file. Current tag: `20261207e`.
+- **Version tags.** CSS and JS are linked with `?v=YYYYMMDD` plus a letter, e.g. `styles.css?v=20261201m`. When you change any CSS or JS file, bump the tag to a new value in **every** `.html` file, or visitors keep the old cached file. Current tag: `20261212a`.
 - **Images.** Resize photos before adding them: about 1600 px on the long side, JPEG quality around 80. Never commit camera originals (they are 5-10 MB). Every `<img>` needs a real `alt`.
 - Keep existing line endings (LF) and indentation. No new libraries or external scripts.
 - Phones matter most: check that a change works at about 375 px wide as well as on desktop.
@@ -96,6 +96,7 @@ The waitlist is a count only ("N teams on the waitlist"), hidden when there are 
 - The outline is Natural Earth's India-view boundary (public domain), simplified and inlined in `tournament.html`. Keep India's official boundary if it is ever redrawn. `MAP` in `site.js` must match the outline.
 
 ## Easter eggs (don't break them)
+- **Drone footage:** clips are `<video data-drone muted loop playsinline preload="none" poster=… data-src=…>`; `site.js` ("Drone footage") loads and plays them when scrolled into view, one video at a time page-wide. The home hero loop (`data-drone-hero`, behind the hero) plays on wide screens only, after the first-visit intro, and not for reduced motion, data saving or 2G/3G; otherwise the poster shows. Used on the home hero, Venue (finding your way, travel and stay), and Tournament (divisions row, spirit strip, register band). No on-page credit yet.
 - **Home:** press and hold the thrower illustration in the hero (or hold the spacebar near the top of the page). The disc (`assets/art/pull-disc.png`) flies and a note shows the distance.
 - **Venue:** a small tea leaf at the end of the map caption opens a thank-you note.
 
@@ -116,6 +117,7 @@ Don't fill these in on the site until Anoop answers.
 
 ## Change log
 Newest first. One line per session: date, who, what changed, and whether it is live.
+- 2026-12-12, Grok: added the new drone footage. Home hero now has the highlight loop as a full-screen background (wide screens, ~30% dark overlay, cream hero text, pause button; poster only on small screens and for reduced motion). Venue: three clips under "Finding your way around" and two under "Travel and stay". Tournament: two clips under "Divisions and awards", a spirit-circle strip, and a clip behind the register band. Files in `assets/drone/` (27 MB, 720p MP4 plus posters). One video plays at a time. Version tag 20261212a. Not live yet (dev).
 - 2026-12-07, Grok: temporary: the Register page line above the WhatsApp buttons now says "Message Anoop or Manu on WhatsApp." until 20 December 2026. Revert to "Message Anand or Manu on WhatsApp." Version tag 20261207d. Live (c1fad8e).
 - 2026-12-07, Grok: temporary: the Register page WhatsApp button and the Apps Script CONTACTS default now show Anoop in place of Anand, until 20 December 2026. Revert to "Anand, +91 88264 20897" / wa.me/918826420897 (and Anand in the CONTACTS default). Live emails still use the existing CONTACTS script property until it is updated in Google; do not rerun setup(). Version tag 20261207d. Live (76a4ff6).
 - 2026-12-07, Grok: temporarily replaced Anand’s WhatsApp number with Anoop’s until 20 December 2026, on the Register page button and in the Apps Script CONTACTS default. Old number to revert: +91 88264 20897 (wa.me/918826420897). Live emails still use the existing CONTACTS script property until it is updated in Google; do not rerun setup(). Version tag 20261207d. Live (cf89df3).

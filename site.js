@@ -108,6 +108,76 @@ document.querySelectorAll("video.loop").forEach(v=>{
   if(!("IntersectionObserver" in window)){if(!held)play();return;}
   new IntersectionObserver(es=>es.forEach(e=>{seen=e.isIntersecting;if(seen&&!held)play();else if(!seen&&!v.paused)v.pause();}),{threshold:.15}).observe(v);
 });
+// ---------- Drone footage ----------
+// Clips marked data-drone (the home hero loop and the clips on the venue and tournament pages) show a poster until they scroll
+// into view, then play muted. Only one video plays at a time across the whole page, so a looped video that is already running
+// steps aside while a drone clip plays and picks up again after. The hero loop plays on wide screens only, and not for reduced
+// motion, data saving or a slow connection: those keep the still poster. The hero loop also waits for the first-visit intro to end. Other clips wait for the viewer to press play instead.
+(()=>{
+  const vids=[...document.querySelectorAll("video[data-drone]")];
+  if(!vids.length)return;
+  const conn=navigator.connection||{};
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const slow=!!(conn.saveData||/^(slow-2g|2g|3g)$/.test(conn.effectiveType||""));
+  const calm=reduce||slow;
+  const small=matchMedia("(max-width: 860px)");
+  const others=()=>[...document.querySelectorAll("video.loop,video.film-video")];
+  const onScreen=v=>{const r=v.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight;};
+  const items=vids.map(v=>{
+    const hero=v.hasAttribute("data-drone-hero");
+    const btn=hero?document.querySelector(".drone-toggle"):v.parentElement.querySelector(".vid-toggle");
+    return {v,hero,btn,bg:hero?v.parentElement:null,ratio:0,held:hero?false:calm,pinned:false,loaded:false};
+  });
+  const heroOff=it=>it.hero&&(calm||small.matches);
+  const show=(it,paused)=>{if(!it.btn)return;it.btn.hidden=heroOff(it);it.btn.classList.toggle("paused",paused);
+    it.btn.setAttribute("aria-label",it.hero?(paused?"Play the background video":"Pause the background video"):(paused?"Play the video":"Pause the video"));};
+  const start=it=>{
+    if(!it.loaded){it.loaded=true;it.v.src=it.v.dataset.src;}
+    const p=it.v.play();if(p&&p.catch)p.catch(()=>show(it,true));
+  };
+  let busy=false;
+  const settle=()=>{
+    if(busy)return;busy=true;
+    try{
+      const ok=items.filter(it=>!it.held&&!heroOff(it)&&!document.hidden&&(!it.hero||(document.readyState==="complete"&&!document.documentElement.classList.contains("intro-playing")))&&it.ratio>=(it.hero?.15:.4));
+      let pick=ok.find(it=>it.pinned)||ok.find(it=>it.hero)||ok.sort((a,b)=>b.ratio-a.ratio)[0];
+      items.forEach(it=>{if(it!==pick&&!it.v.paused)it.v.pause();});
+      if(pick){
+        others().forEach(o=>{if(!o.paused){o.dataset.yielded="1";o.pause();}});
+        if(pick.v.paused)start(pick);
+      }else others().forEach(o=>{if(o.dataset.yielded==="1"&&o.paused&&onScreen(o)){delete o.dataset.yielded;const p=o.play();if(p&&p.catch)p.catch(()=>{});}});
+    }finally{busy=false;}
+  };
+  items.forEach(it=>{
+    it.v.addEventListener("play",()=>show(it,false));
+    it.v.addEventListener("pause",()=>show(it,true));
+    it.v.addEventListener("playing",()=>{if(it.bg)it.bg.classList.add("is-playing");});
+    show(it,true);
+    if(it.btn)it.btn.addEventListener("click",()=>{
+      if(it.v.paused){it.held=false;it.pinned=true;items.forEach(o=>{if(o!==it)o.pinned=false;});if(it.ratio>=.15||onScreen(it.v)){it.ratio=Math.max(it.ratio,.4);}settle();}
+      else{it.held=true;it.pinned=false;it.v.pause();}
+    });
+  });
+  // the page's other loops step aside while a drone clip plays (settle pauses them) and resume afterwards
+  document.addEventListener("play",e=>{
+    const t=e.target;if(!(t instanceof HTMLVideoElement)||t.hasAttribute("data-drone"))return;
+    delete t.dataset.yielded;settle();
+  },true);
+  document.addEventListener("pause",e=>{
+    const t=e.target;if(!(t instanceof HTMLVideoElement)||t.dataset.yielded==="1")return;
+    settle();
+  },true);
+  document.addEventListener("visibilitychange",settle);
+  new MutationObserver(settle).observe(document.documentElement,{attributes:true,attributeFilter:["class"]});
+  addEventListener("load",settle);
+  small.addEventListener("change",()=>{items.forEach(it=>{if(it.hero){it.v.pause();if(heroOff(it)&&it.bg)it.bg.classList.remove("is-playing");show(it,true);}});settle();});
+  if(!("IntersectionObserver" in window))return;
+  const io=new IntersectionObserver(es=>{
+    es.forEach(e=>{const it=items.find(x=>x.hero?e.target===x.v.closest(".home-hero"):x.v===e.target);it.ratio=e.isIntersecting?e.intersectionRatio:0;if(!e.isIntersecting)it.pinned=false;});
+    settle();
+  },{threshold:[0,.15,.25,.4,.5,.75,1]});
+  items.forEach(it=>io.observe(it.hero?it.v.closest(".home-hero"):it.v));
+})();
 // ---------- Visitor analytics: Umami Cloud ----------
 // Cookieless. Counts page visits (with country and city from the connection) and the registration funnel.
 // Only page, button and form-section names and outcomes are sent, never anything a visitor types.
