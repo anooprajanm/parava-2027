@@ -262,5 +262,14 @@ main.home{position:relative}
 .home-hero.has-drone h1,.home-hero.has-drone .where,.home-hero.has-drone .hero-lede,.home-hero.has-drone .rc-label,.home-hero.has-drone .countdown-line,.home-hero.has-drone .countdown-line b{color:var(--cream);text-shadow:0 1px 16px rgba(0,0,0,.4)}
 .home-hero.has-drone .btn-line{border-color:var(--cream);color:var(--cream)}
 .home-hero.has-drone .btn-line:hover{background:rgba(255,253,240,.18)}
-.home-hero.has-drone .hero-art{box-shadow:0 22px 50px -20px rgba(0,0,0,.5)}
 .drone-toggle{top:auto;bottom:1rem;right:max(1.25rem,calc((100vw - 1160px) / 2))}
+/* ---------- Home hero without the illustration: the drone video carries it. One column, text on the left ---------- */
+.home-hero.has-drone .wrap{grid-template-columns:minmax(0,1fr)}
+.home-hero.has-drone .hero-copy{max-width:44rem;padding:clamp(1rem,4vh,3rem) 0 clamp(1.5rem,5vh,3.5rem)}
+.home-hero.has-drone{min-height:min(calc(100svh - 76px),820px);display:flex;flex-direction:column;justify-content:center}
+.home-hero.has-drone .wrap{width:min(1160px,100% - 2.5rem)}
+@media (max-width:860px){.home-hero.has-drone{min-height:0;display:block}.home-hero.has-drone .hero-copy{padding:.5rem 0 1rem}}
+/* the thrower illustration, moved out of the hero into the numbers section */
+.home-numbers .hero-art.illus{justify-self:start;width:min(100%,400px);margin:0 0 1.75rem;border-radius:28px}
+@media (max-width:860px){.home-numbers .hero-art.illus{width:min(100%,360px)}}
+@media (min-width:861px){.home-hero.has-drone h1{max-width:7ch}}

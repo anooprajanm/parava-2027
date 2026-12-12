@@ -60,7 +60,7 @@ The repo is public, so nothing private goes in here: no bank details, phone numb
 | `.github/workflows/preview.yml` | Rebuilds the preview site on every push to `dev` |
 
 ## Conventions
-- **Version tags.** CSS and JS are linked with `?v=YYYYMMDD` plus a letter, e.g. `styles.css?v=20261201m`. When you change any CSS or JS file, bump the tag to a new value in **every** `.html` file, or visitors keep the old cached file. Current tag: `20261212a`.
+- **Version tags.** CSS and JS are linked with `?v=YYYYMMDD` plus a letter, e.g. `styles.css?v=20261201m`. When you change any CSS or JS file, bump the tag to a new value in **every** `.html` file, or visitors keep the old cached file. Current tag: `20261212b`.
 - **Images.** Resize photos before adding them: about 1600 px on the long side, JPEG quality around 80. Never commit camera originals (they are 5-10 MB). Every `<img>` needs a real `alt`.
 - Keep existing line endings (LF) and indentation. No new libraries or external scripts.
 - Phones matter most: check that a change works at about 375 px wide as well as on desktop.
@@ -117,6 +117,7 @@ Don't fill these in on the site until Anoop answers.
 
 ## Change log
 Newest first. One line per session: date, who, what changed, and whether it is live.
+- 2026-12-12, Grok: home hero illustration (the thrower card) removed from the hero in favour of the drone video, on desktop and mobile; the hero is now one column with the text on the left. The illustration moved to the home numbers section (“One of India’s largest…”), under its paragraph, on the plain off-white background. The hold-to-pull easter egg still works on the illustration there. Version tag 20261212b. Not live yet (dev).
 - 2026-12-12, Grok: added the new drone footage. Home hero now has the highlight loop as a full-screen background (wide screens, ~30% dark overlay, cream hero text, pause button; poster only on small screens and for reduced motion). Venue: three clips under "Finding your way around" and two under "Travel and stay". Tournament: two clips under "Divisions and awards", a spirit-circle strip, and a clip behind the register band. Files in `assets/drone/` (27 MB, 720p MP4 plus posters). One video plays at a time. Version tag 20261212a. Not live yet (dev).
 - 2026-12-07, Grok: temporary: the Register page line above the WhatsApp buttons now says "Message Anoop or Manu on WhatsApp." until 20 December 2026. Revert to "Message Anand or Manu on WhatsApp." Version tag 20261207d. Live (c1fad8e).
 - 2026-12-07, Grok: temporary: the Register page WhatsApp button and the Apps Script CONTACTS default now show Anoop in place of Anand, until 20 December 2026. Revert to "Anand, +91 88264 20897" / wa.me/918826420897 (and Anand in the CONTACTS default). Live emails still use the existing CONTACTS script property until it is updated in Google; do not rerun setup(). Version tag 20261207d. Live (76a4ff6).
