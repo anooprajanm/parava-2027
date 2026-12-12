@@ -269,7 +269,18 @@ main.home{position:relative}
 .home-hero.has-drone{min-height:min(calc(100svh - 76px),820px);display:flex;flex-direction:column;justify-content:center}
 .home-hero.has-drone .wrap{width:min(1160px,100% - 2.5rem)}
 @media (max-width:860px){.home-hero.has-drone{min-height:0;display:block}.home-hero.has-drone .hero-copy{padding:.5rem 0 1rem}}
-/* the thrower illustration, moved out of the hero into the numbers section */
-.home-numbers .hero-art.illus{justify-self:start;width:min(100%,400px);margin:0 0 1.75rem;border-radius:28px}
-@media (max-width:860px){.home-numbers .hero-art.illus{width:min(100%,360px)}}
+/* the thrower illustration in the numbers section: text left, illustration top right, the discs in a row below */
+.home-numbers .wrap{grid-template-columns:minmax(0,1fr) minmax(0,.92fr);grid-template-areas:"copy art" "discs discs";gap:2.5rem 3.5rem;align-items:center}
+.home-numbers .wrap > div:first-child{grid-area:copy}
+.home-numbers .hero-art.illus{grid-area:art;justify-self:end;width:min(100%,420px);margin:0;border-radius:28px}
+.home-numbers .growth-discs-wrap{grid-area:discs;width:min(100%,760px);justify-self:center;margin-top:1rem}
+.home-numbers .growth-note{text-align:center}
+@media (max-width:860px){
+  .home-numbers .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "art" "discs";gap:1.75rem}
+  .home-numbers .hero-art.illus{justify-self:start;width:min(100%,360px)}
+  .home-numbers .growth-discs-wrap{width:100%;margin-top:.5rem}
+  .home-numbers .growth-note{text-align:left}
+}
 @media (min-width:861px){.home-hero.has-drone h1{max-width:7ch}}
+/* the flight line runs onto the illustration and down to the 2027 disc, so this section's content sits under the line (the line ignores pointer events) */
+.home .home-numbers > .wrap{z-index:3}
