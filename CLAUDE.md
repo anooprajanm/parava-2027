@@ -53,14 +53,14 @@ The repo is public, so nothing private goes in here: no bank details, phone numb
 | `about.html`, `tournament.html` (the "2027" page), `register.html`, `venue.html`, `families.html`, `gallery.html`, `hall-of-fame.html`, `volunteer.html`, `partners.html`, `faq.html`, `contact.html`, `privacy.html`, `404.html` | The other pages. Each page repeats the same nav and footer, so a nav or footer change means editing every page |
 | `styles.css` | Shared styles for all pages |
 | `site.js` | Shared script: nav, analytics, registration form, live team list, tea-leaf easter egg |
-| `assets/` | Images, fonts, video. Photos from 2026 are in `assets/2026/`, team logos in `assets/teams/`, city line art in `assets/cities/`, drone footage in `assets/drone/` (720p MP4 plus a poster JPG per clip; no 1080p or WebM) |
+| `assets/` | Images, fonts, video. Photos from 2026 are in `assets/2026/`, team logos in `assets/teams/`, city line art in `assets/cities/`, drone footage in `assets/drone/` (720p MP4 plus a poster JPG per clip; no 1080p or WebM), drone footage in `assets/drone/` (720p MP4 plus a poster JPG per clip; no 1080p or WebM) |
 | `apps-script/Code.gs`, `apps-script/SETUP.md` | The Google Apps Script behind registration. Editing these files does nothing by itself: the script runs from the Google Sheet, and only Anoop's team can redeploy it |
 | `sitemap.xml`, `robots.txt` | For search engines. Add a page to the sitemap if you add a page |
 | `_config.yml` | Keeps this notes file off the public site. Leave it in place |
 | `.github/workflows/preview.yml` | Rebuilds the preview site on every push to `dev` |
 
 ## Conventions
-- **Version tags.** CSS and JS are linked with `?v=YYYYMMDD` plus a letter, e.g. `styles.css?v=20261201m`. When you change any CSS or JS file, bump the tag to a new value in **every** `.html` file, or visitors keep the old cached file. Current tag: `20261212c`.
+- **Version tags.** CSS and JS are linked with `?v=YYYYMMDD` plus a letter, e.g. `styles.css?v=20261201m`. When you change any CSS or JS file, bump the tag to a new value in **every** `.html` file, or visitors keep the old cached file. Current tag: `20261212e`.
 - **Images.** Resize photos before adding them: about 1600 px on the long side, JPEG quality around 80. Never commit camera originals (they are 5-10 MB). Every `<img>` needs a real `alt`.
 - Keep existing line endings (LF) and indentation. No new libraries or external scripts.
 - Phones matter most: check that a change works at about 375 px wide as well as on desktop.
