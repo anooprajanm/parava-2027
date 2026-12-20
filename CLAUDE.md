@@ -60,7 +60,7 @@ The repo is public, so nothing private goes in here: no bank details, phone numb
 | `.github/workflows/preview.yml` | Rebuilds the preview site on every push to `dev` |
 
 ## Conventions
-- **Version tags.** CSS and JS are linked with `?v=YYYYMMDD` plus a letter, e.g. `styles.css?v=20261201m`. When you change any CSS or JS file, bump the tag to a new value in **every** `.html` file, or visitors keep the old cached file. Current tag: `20261212e`.
+- **Version tags.** CSS and JS are linked with `?v=YYYYMMDD` plus a letter, e.g. `styles.css?v=20261201m`. When you change any CSS or JS file, bump the tag to a new value in **every** `.html` file, or visitors keep the old cached file. Current tag: `20261220a`.
 - **Images.** Resize photos before adding them: about 1600 px on the long side, JPEG quality around 80. Never commit camera originals (they are 5-10 MB). Every `<img>` needs a real `alt`.
 - Keep existing line endings (LF) and indentation. No new libraries or external scripts.
 - Phones matter most: check that a change works at about 375 px wide as well as on desktop.
@@ -117,6 +117,7 @@ Don't fill these in on the site until Anoop answers.
 
 ## Change log
 Newest first. One line per session: date, who, what changed, and whether it is live.
+- 2026-12-20, Grok: reverted the temporary 7 December contact swap on the Register page: the line above the WhatsApp buttons says "Message Anand or Manu on WhatsApp." again, the button is back to "Anand, +91 88264 20897" linking to wa.me/918826420897, and the Apps Script CONTACTS default is back to Anand (WhatsApp +91 88264 20897). Manu’s number is unchanged. Version tag 20261220a. Preview only, not live yet (dev).
 - 2026-12-12, Grok: home numbers section layout rebalanced: heading and paragraph on the left, the thrower illustration top right, the team discs in a row below. The dashed flight line now goes to the frisbee in the illustration and down to the 2027 disc without crossing text, and leaves to the right past the labels. Fixed the hold-to-pull easter egg, which stopped working when the illustration left the hero. Version tag 20261212c. Live (548bae0).
 - 2026-12-12, Grok: home hero illustration (the thrower card) removed from the hero in favour of the drone video, on desktop and mobile; the hero is now one column with the text on the left. The illustration moved to the home numbers section (“One of India’s largest…”), under its paragraph, on the plain off-white background. The hold-to-pull easter egg still works on the illustration there. Version tag 20261212b. Live (e2a17d0).
 - 2026-12-12, Grok: added the new drone footage. Home hero now has the highlight loop as a full-screen background (wide screens, ~30% dark overlay, cream hero text, pause button; poster only on small screens and for reduced motion). Venue: three clips under "Finding your way around" and two under "Travel and stay". Tournament: two clips under "Divisions and awards", a spirit-circle strip, and a clip behind the register band. Files in `assets/drone/` (27 MB, 720p MP4 plus posters). One video plays at a time. Version tag 20261212a. Live (110476d).
